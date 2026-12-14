@@ -672,7 +672,7 @@ class Agent{constructor(L,i,j,o={}){Object.assign(this,{L,i,j,path:[],speed:o.sp
     if(this.say&&performance.now()<this.sayT){bubbleAt(x,y-62,this.say)}}}
 function bubbleAt(x,y,txt){ctx.font='700 8.5px Nunito';const words=txt.split(' ');const lines=[];let cur='';for(const w of words){if(ctx.measureText(cur+' '+w).width>120&&cur){lines.push(cur);cur=w}else cur=cur?cur+' '+w:w}lines.push(cur);const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+12,h=lines.length*11+8;ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y-h,w,h,7):ctx.rect(x-w/2,y-h,w,h);ctx.fill();ctx.beginPath();ctx.moveTo(x-4,y);ctx.lineTo(x+4,y);ctx.lineTo(x,y+5);ctx.fill();ctx.fillStyle='#2b2230';ctx.textAlign='center';lines.forEach((l,k)=>ctx.fillText(l,x,y-h+12+k*11))}
 const folks=FOLK.map((L,k)=>{const [i,j]=rnd(WTILES);return new Agent(L,i+.5,j+.5,{speed:R(1,1.6)})});
-const jojo=new Agent(S.look,17.5,8.5,{speed:2.6,name:JP.guest()?JP.name():'JoJo',kind:'jojo'});
+const jojo=new Agent(S.look,17.5,8.5,{speed:2.6,name:JP.guest()?JP.call():'JoJo',kind:'jojo'});
 let malv=null;
 let cat=null;
 function spawnCat(){if(S.owned.includes('cat')&&!cat){cat=new Agent(null,9.5,11.5,{speed:1.2,kind:'cat',name:'Baisey'})}}
@@ -752,17 +752,17 @@ requestAnimationFrame(frame);
 /* ================= OPENING ================= */
 let opened=false;
 let chosen=location.hash==='#play';
-if(chosen){try{history.replaceState(null,'',location.pathname)}catch(e){}$('begin').innerHTML=`Tap anywhere to begin, ${esc(JP.name())}<small>Sound on, please. Headphones even better.</small>`}
+if(chosen){try{history.replaceState(null,'',location.pathname)}catch(e){}$('begin').innerHTML=`Tap anywhere to begin, ${esc(JP.call())}<small>Sound on, please. Headphones even better.</small>`}
 $('open').addEventListener('click',()=>{if(opened)return;if(!chosen){JP.show(()=>{chosen=true;startOpening()});return}startOpening()});
 async function startOpening(){if(opened)return;opened=true;setMusic(true);$('begin').classList.add('hidden');const q=$('quote');q.classList.remove('hidden');
-  const words=(JP.guest()?`Of all the places in the world, here's one that belongs entirely to Joseph. Welcome, ${JP.name()}.`:"Of all the places in the world, here's one that belongs entirely to you.").split(' ');q.innerHTML=words.map(w=>`<span>${esc(w)} </span>`).join('');
+  const words=(JP.guest()?`Of all the places in the world, here's one that belongs entirely to Joseph. Welcome, ${JP.call()}.`:"Of all the places in the world, here's one that belongs entirely to you.").split(' ');q.innerHTML=words.map(w=>`<span>${esc(w)} </span>`).join('');
   const sp=[...q.children];for(let k=0;k<sp.length;k++){await wait(still?0:260);sp[k].classList.add('on')}
   await wait(still?300:2600);$('doorName').textContent=S.town;$('doors').classList.remove('off');$('open').classList.add('off');await wait(1400);$('open').classList.add('hidden')}
 $('doors').addEventListener('click',openDoors);
 function openDoors(){const d=$('doors');if(d.classList.contains('open'))return;sfx('ok');d.classList.add('open');jojo.i=17.5;jojo.j=8.5;center(16,9);
   setTimeout(()=>{d.classList.add('hidden');['hud','dock','zoomB'].forEach(x=>$(x).classList.remove('hidden'));buildDock();$('coinN').textContent=S.coins;townLive=true;jojo.goTo(15,9);arriveMalvika()},still?100:2100)}
 function arriveMalvika(){malv=new Agent(MALV,9.5,9.5,{speed:2.2,name:'Malvika',kind:'malv'});spawnCat();
-  malv.goTo(15,8);malv.onArrive=()=>{malv.flip=false;if(!S.met2){intro()}else if(!S.coinTour){coinTour()}else{malv.say=JP.guest()?rnd([`Hi ${JP.name()}! Joseph's not here, so behave.`,`Oh, it's ${JP.name()}. Welcome back.`]):away?'Welcome back, handsome.':rnd(["Oh, it's you. Good.","Back already? Cute.","Your town missed you."]);malv.sayT=performance.now()+4000;if(away)quip('back');setTimeout(heartPop,22000)}}}
+  malv.goTo(15,8);malv.onArrive=()=>{malv.flip=false;if(!S.met2){intro()}else if(!S.coinTour){coinTour()}else{malv.say=JP.guest()?rnd([`Hi ${JP.call()}! Joseph's not here, so behave.`,`Oh, it's ${JP.call()}. Welcome back.`]):away?'Welcome back, handsome.':rnd(["Oh, it's you. Good.","Back already? Cute.","Your town missed you."]);malv.sayT=performance.now()+4000;if(away)quip('back');setTimeout(heartPop,22000)}}}
 
 /* ================= INTRO DIALOGUE ================= */
 let LINES=[],li=0,typer;
@@ -787,17 +787,17 @@ const COIN=[
  {t:"In the café, tap Shop for a Pompey scarf, bunting, a jukebox and more. Win three darts games and a trophy appears for free."},
  {t:"At Lebanese Express, open the owner's office: restock ingredients, buy kitchen gadgets, add decor, and grow it from a little takeaway into JoJo's Shawarma Empire."},
  {t:"Coins are shared across the whole town, so a good shift at the shawarma shop pays for the café's fairy lights. Spend wisely. Or don't."}];
-const GUEST_INTRO=()=>[
+const GUEST_INTRO=()=>{const F=JP.fam(JP.name());return [
  {t:"Oh. You're not Joseph."},
- {t:`Hi ${JP.name()}! I'm Malvika, the guide around here.`},
- {t:"Joseph let you into his town, which means you're one of his favourite people. Don't let it go to your head."},
+ ...(F?[{t:F.hi},{t:"I'm Malvika, Joseph's girlfriend, and the guide around here."},{t:"Joseph let you into his town because you're one of the people who loves him most. That's what this whole place is about."}]:
+ [{t:`Hi ${JP.name()}! I'm Malvika, the guide around here.`},{t:"Joseph let you into his town, which means you're one of his favourite people. Don't let it go to your head."}]),
  {t:"Same rule for everyone: there's no skip button. Listening to me isn't optional."},
- {t:"First, let's make you look like you.",act:'char'},
+ {t:JP.fam(JP.name())?"I've dressed you already. Change anything you like.":"First, let's make you look like you.",act:'char'},
  {t:"This is Joseph's town, but you can play everything: serve the family at the café, cook at Lebanese Express and take penalties against Southampton."},
  {t:"Your coins and progress are saved under your own name, so Joseph can't steal them. Probably."},
  {t:"The memory books in the library are open to everyone. The letters on the desk are Joseph's, though. Hands off."},
  ...COIN,
- {t:"Right, off you go. I'll be around. Judging you as well."}];
+ {t:"Right, off you go. I'll be around. Judging you as well."}]};
 function intro(){LINES=JP.guest()?GUEST_INTRO():[...INTRO.slice(0,-1),...COIN,INTRO[INTRO.length-1]];li=0;busy=true;$('talk').classList.remove('off');line()}
 function line(){const L=LINES[li];const el=$('tTxt');clearInterval(typer);el.textContent='';let k=0;const big=$('mvBig');big.classList.add('talking');const nb=$('tNext');nb.disabled=false;$('tCh').classList.add('hidden');$('tIn').classList.add('hidden');
   let typed=false,spoke=!S.voice;const ready=()=>{};if(L.ch){showChoices(L)}else if(L.ask){const inp=$('tIn');inp.classList.remove('hidden');inp.value=S.lib;}
@@ -810,7 +810,7 @@ $('tNext').addEventListener('click',()=>{const L=LINES[li];if(L.act){pendingIntr
 $('tX').addEventListener('click',()=>{pendingIntro=false;endIntro()});
 let pendingIntro=false;function resumeIntro(){if(!pendingIntro)return;pendingIntro=false;$('talk').classList.remove('off');if(li<LINES.length-1){li++;line()}else endIntro()}
 function endIntro(){clearInterval(typer);try{speechSynthesis.cancel()}catch(e){}S.met2=true;S.coinTour=true;save();$('talk').classList.add('off');busy=false;buildDock();setTimeout(heartPop,20000)}
-function coinTour(){LINES=[{t:JP.guest()?`Hi again, ${JP.name()}. Before you run off, let's talk money.`:'Before you run off, Mr Simpson: money.'},...COIN];li=0;busy=true;$('talk').classList.remove('off');line()}
+function coinTour(){LINES=[{t:JP.guest()?`Hi again, ${JP.call()}. Before you run off, let's talk money.`:'Before you run off, Mr Simpson: money.'},...COIN];li=0;busy=true;$('talk').classList.remove('off');line()}
 
 /* ================= HEART ================= */
 const HOPTS=["I miss you ❤️","I'm thinking about you.","I'm playing your game!","I need a hug.","I love you, you annoying woman."];
