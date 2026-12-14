@@ -152,7 +152,7 @@ $('toTown').onclick=()=>{location.href='index.html#back'};
 function refreshScene(){drawFamily();renderHud()}
 
 /* ambient chatter */
-const AMB={Paul:["Come on, Pompey…","Who's buying the next round?"],Caroline:["Has anyone eaten?","Joseph, sit down for a minute."],Ian:["In the Navy we'd call that a calm sea.","Lovely fire, this."],Sally:["Tennis next summer, Joseph!","Oh, isn't this nice."],Peter:["Chess later, Joseph?","Pauline, have you seen my glasses?"],Pauline:["Peter, they're on your head.","Is there cake?"],Nikola:["We should do this every week.","Chris, put your phone away."],Chris:["Pub quiz at eight!","Pompey scored? No way."],Edward:["GTA 6 is unreal, honestly.","Pool. Me and you. Now."],George:["Just one pint…","I'm basically eighteen."],Ruben:["Bet I know more Pompey facts than you.","Table football?"],Esme:["Can my hot chocolate have glitter?","Connect Four, anyone?"]};
+const AMB={Paul:["Come on, Pompey…","Who's buying the next round?"],Caroline:["Has anyone eaten?","Joseph, sit down for a minute."],Ian:["In the Navy we'd call that a calm sea.","Lovely fire, this."],Sally:["Tennis next summer, Joseph!","Oh, isn't this nice."],Peter:["Chess later, Joseph?","Pauline, have you seen my glasses?"],Pauline:["Peter, they're on your head.","Is there cake?"],Nicola:["We should do this every week.","Chris, put your phone away."],Chris:["Pub quiz at eight!","Pompey scored? No way."],Edward:["GTA 6 is unreal, honestly.","Pool. Me and you. Now."],George:["Just one pint…","I'm basically eighteen."],Ruben:["Bet I know more Pompey facts than you.","Table football?"],Esme:["Can my hot chocolate have glitter?","Connect Four, anyone?"]};
 let bubT;function chatter(){if(document.hidden||!present.length)return;const k=RI(0,present.length-1),n=present[k],t=rnd(AMB[n]);const x=SEATS[k];const w=Math.max(150,t.length*10.5);$('bubG').innerHTML=`<g class="sbub"><rect x="${x-w/2}" y="550" width="${w}" height="40" rx="18"/><path d="M${x-8} 588 l8 14 l8 -14z" fill="#fff"/><text x="${x}" y="577" text-anchor="middle">${esc(t)}</text></g>`;clearTimeout(bubT);bubT=setTimeout(()=>$('bubG').innerHTML='',3600)}
 setInterval(chatter,6500);
 
@@ -183,7 +183,7 @@ const CONV={
   ["Pauline says I'm terrible at technology. I've got a smartphone now.",[["Proud of you, Grandpa.","Thank you. Now, how do I turn it on?","laugh",2],["What's on it?","Mostly photos of you lot. And one of my thumb.","laugh",1],["Want me to set it up?","Would you? You're a good lad.","happy",2]]]],
  Pauline:[["Have you been keeping yourself busy?",[["Very.","Not too busy for your grandparents, I hope.","happy",1],["Trying to.","That's all any of us can do, love.","happy",1],["Busy making your dessert.","*order:dessert","laugh",1]]],
   ["Is that a dessert menu? Don't tell Peter.",[["Your secret's safe.","Good boy. Something with cream, please.","laugh",2],["PETER!","Joseph Simpson!","shock",0],["Memory game for it?","*memory","laugh",1]]]],
- Nikola:[["When are we all getting together again?",[["Christmas, surely.","Good. I'm holding everyone to it.","happy",2],["This is us together.","Fair point. Isn't it lovely?","laugh",1],["When you host.","Cheeky. But fine.","laugh",1]]],
+ Nicola:[["When are we all getting together again?",[["Christmas, surely.","Good. I'm holding everyone to it.","happy",2],["This is us together.","Fair point. Isn't it lovely?","laugh",1],["When you host.","Cheeky. But fine.","laugh",1]]],
   ["Coffee, please. Strong. Chris is driving me mad.",[["Coming right up.","*order:coffee","happy",1],["What's he done now?","He's been explaining offside to me. For an hour.","laugh",1],["Wine might help more.","*order:wine","laugh",1]]]],
  Chris:[["Fancy joining the pub quiz later?",[["Go on then.","*quiz","laugh",1],["Only if I'm captain.","Absolutely not. But you can be vice-captain.","laugh",1],["Darts first.","*darts","happy",1]]],
   ["Pint of whatever's good, mate.",[["Leave it with me.","*order:beer","happy",1],["The stout's good.","Go on then. Pour it properly, mind.","happy",1],["Coffee instead?","At this hour? Go on then.","laugh",0]]]],
@@ -219,7 +219,7 @@ const PROF={
  Sally:{fav:'Red wine or a proper cup of tea',mem:'Your tennis tournament partner.',ph:'2023/21-kingston.jpg'},
  Peter:{fav:'Red wine, black coffee',mem:'Opened your 2022 memory book with a selfie.',ph:'2022/00-march-grandparents.jpg'},
  Pauline:{fav:'Red wine and anything with cream',mem:'Secret dessert enthusiast.',ph:'2022/00-march-grandparents.jpg'},
- Nikola:{fav:'Strong coffee',mem:'Mum\'s sister. Always planning the next get-together.',ph:'2023/01-family.jpg'},
+ Nicola:{fav:'Strong coffee',mem:'Mum\'s sister. Always planning the next get-together.',ph:'2023/01-family.jpg'},
  Chris:{fav:'A pint of whatever\'s good',mem:'Pub quiz regular.',ph:'2023/01-family.jpg'},
  Edward:{fav:'Cola, pub snacks',mem:'GTA 6 addict. Birthday 6 May.',ph:'2022/05-brothers-table.jpg'},
  George:{fav:'Milkshake. (Not a pint.)',mem:'Superhero in training. Birthday 23 November.',ph:'2023/12-george.jpg'},

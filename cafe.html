@@ -261,7 +261,7 @@ const FAM={
  Sally:{r:'Granny',age:78,L:{skin:'#f4d6c4',hair:'#eeeeee',hs:'bob',top:'jumper',topC:'#c8465e',legs:'black',shoes:'black'}},
  Peter:{r:'Grandpa',age:79,L:{skin:'#f1d0b8',hair:'#cfcfcf',hs:'bald',top:'jumper',topC:'#3a5a4a',legs:'grey',shoes:'black',glasses:'square'}},
  Pauline:{r:'Grandma',age:77,L:{skin:'#f4d6c4',hair:'#e8e2d8',hs:'bun',top:'jumper',topC:'#8a6aa8',legs:'black',shoes:'black',glasses:'round'}},
- Nikola:{r:'Auntie',age:48,L:{skin:'#f4d6c4',hair:'#8a5a2a',hs:'bob',top:'jumper',topC:'#2a8a8a',legs:'jeans',shoes:'white'}},
+ Nicola:{r:'Auntie',age:48,L:{skin:'#f4d6c4',hair:'#8a5a2a',hs:'bob',top:'jumper',topC:'#2a8a8a',legs:'jeans',shoes:'white'}},
  Chris:{r:'Uncle',age:50,L:{skin:'#e8c0a0',hair:'#2a1a10',hs:'short',top:'tee',topC:'#2b2b3a',legs:'jeans',shoes:'black',beard:'stubble'}},
  Edward:{r:'Brother, 18',age:18,L:{skin:'#f4d6c4',hair:'#7a5a3a',hs:'quiff',top:'hoodie',topC:'#9fb8d8',legs:'grey',shoes:'white'}},
  George:{r:'Brother, 16',age:16,L:{skin:'#f4d6c4',hair:'#d8b070',hs:'quiff',top:'hoodie',topC:'#2b2b3a',legs:'black',shoes:'white'}},
@@ -277,7 +277,7 @@ function portrait(cv,L,mood='happy'){const c=cv.getContext('2d');c.setTransform(
 function face(cv,L,mood){const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.fillStyle='#efe1c4';c.fillRect(0,0,cv.width,cv.height);drawPerson(c,cv.width/2,cv.height*1.95,{...L,mood},cv.width/26)}
 face($('mvMini'),MALV,'happy');
 const NAMES=Object.keys(FAM);
-const SURN={Ian:'Forbes',Sally:'Forbes',Peter:'Simpson',Pauline:'Simpson',Paul:'Simpson',Caroline:'Simpson',Edward:'Simpson',George:'Simpson',Nikola:'Gillam',Chris:'Gillam',Ruben:'Gillam',Esme:'Gillam'};
+const SURN={Ian:'Forbes',Sally:'Forbes',Peter:'Simpson',Pauline:'Simpson',Paul:'Simpson',Caroline:'Simpson',Edward:'Simpson',George:'Simpson',Nicola:'Gillam',Chris:'Gillam',Ruben:'Gillam',Esme:'Gillam'};
 
 /* ============ VOICE + AUDIO ============ */
 const FEM=/female|woman|serena|kate|martha|libby|sonia|hazel|susan|mia|fiona|moira|tessa|karen|samantha|victoria|allison|ava|zira|aria|jenny|emma|amy|stephanie/i,MALE=/\bmale\b|daniel|arthur|george|ryan|oliver|thomas|guy|david|mark|fred|alex|rishi|aaron|gordon|lee/i;

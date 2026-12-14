@@ -29,7 +29,7 @@
  setInterval(()=>{try{if(ss.speaking&&ss.paused)ss.resume()}catch(e){}},1000);
 }catch(e){}})();
 (function(){
-const FEMALE=new Set(['malvika','caroline','sally','pauline','nikola','esme','mum','granny','grandma','auntie','priya','aisha','megan','jas','zara','sophie','hannah','ellie','rosie','chloe','leah','niamh','mrs','nana','anna','liz','hamsini','kitchen']);
+const FEMALE=new Set(['malvika','caroline','sally','pauline','nikola','nicola','esme','mum','granny','grandma','auntie','priya','aisha','megan','jas','zara','sophie','hannah','ellie','rosie','chloe','leah','niamh','mrs','nana','anna','liz','hamsini','kitchen']);
 const MALE=new Set(['paul','ian','peter','chris','edward','eddie','george','ruben','joseph','jojo','dad','grandad','grandpa','uncle','dave','big','tom','callum','liam','ollie','kwame','ben','mo','femi','jack','harvey','arjun','kev','dr','sam','staff','daniel','kevin','jackson']);
 const FEM=/female|woman|serena|kate|martha|libby|sonia|hazel|susan|mia|fiona|moira|tessa|karen|samantha|victoria|allison|ava|zira|aria|jenny|emma|amy|stephanie|catherine|shelley|sandy|flo|grandma|nicky|joanna|kendra|kimberly|salli|ivy|amelie/i;
 const MALEV=/\bmale\b|daniel|arthur|george|ryan|oliver|thomas|guy|david|mark|fred|alex|rishi|aaron|gordon|lee|james|reed|rocko|eddy|grandpa|ralph|albert|bruce|junior|brian|matthew|joey|justin|russell|william/i;

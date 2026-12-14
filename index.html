@@ -461,7 +461,7 @@ const FAM={
  Sally:{r:'Granny',age:78,L:{skin:'#f4d6c4',hair:'#eeeeee',hs:'bob',top:'jumper',topC:'#c8465e',legs:'black',shoes:'black'}},
  Peter:{r:'Grandpa',age:79,L:{skin:'#f1d0b8',hair:'#cfcfcf',hs:'bald',top:'jumper',topC:'#3a5a4a',legs:'grey',shoes:'black',glasses:'square'}},
  Pauline:{r:'Grandma',age:77,L:{skin:'#f4d6c4',hair:'#e8e2d8',hs:'bun',top:'jumper',topC:'#8a6aa8',legs:'black',shoes:'black',glasses:'round'}},
- Nikola:{r:'Auntie',age:48,L:{skin:'#f4d6c4',hair:'#8a5a2a',hs:'bob',top:'jumper',topC:'#2a8a8a',legs:'jeans',shoes:'white'}},
+ Nicola:{r:'Auntie',age:48,L:{skin:'#f4d6c4',hair:'#8a5a2a',hs:'bob',top:'jumper',topC:'#2a8a8a',legs:'jeans',shoes:'white'}},
  Chris:{r:'Uncle',age:50,L:{skin:'#e8c0a0',hair:'#2a1a10',hs:'short',top:'tee',topC:'#2b2b3a',legs:'jeans',shoes:'black',beard:'stubble'}},
  Edward:{r:'Brother, 18',age:18,L:{skin:'#f4d6c4',hair:'#7a5a3a',hs:'quiff',top:'hoodie',topC:'#9fb8d8',legs:'grey',shoes:'white'}},
  George:{r:'Brother, 16',age:16,L:{skin:'#f4d6c4',hair:'#d8b070',hs:'quiff',top:'hoodie',topC:'#2b2b3a',legs:'black',shoes:'white'}},
@@ -926,7 +926,7 @@ function serveLeb(){const P=$('lebP');P.querySelector('.row').innerHTML='';
 /* ================= SIMPSON CAFÉ ================= */
 const DR={beer:{n:'Pint of beer',c:'#e0a33a',type:'pour',foam:true,band:[80,94],glass:'pint',alc:true},wine:{n:'Glass of red wine',c:'#7a1c2c',type:'pour',band:[45,62],glass:'wine',alc:true},cola:{n:'Cola',c:'#3a1a10',type:'pour',band:[78,95],glass:'tall',fizz:true},lemon:{n:'Lemonade',c:'#f4e38a',type:'pour',band:[78,95],glass:'tall',fizz:true},
  choc:{n:'Hot chocolate',type:'choc'},tea:{n:'Cup of tea',type:'tea'},coffee:{n:'Coffee',type:'coffee'},shake:{n:'Milkshake',type:'shake'},crisps:{n:'Crisps',type:'crisps'},snack:{n:'Pub snacks',type:'snack'},dessert:{n:'Dessert',type:'dessert'}};
-const ORD={Paul:['beer','beer','crisps','snack'],Caroline:['choc','choc','dessert'],Ian:['wine'],Sally:['wine','tea'],Peter:['wine','coffee'],Pauline:['wine','dessert'],Nikola:['coffee','wine'],Chris:['beer','coffee'],Edward:['cola','beer','snack'],George:['shake','cola'],Ruben:['lemon','beer'],Esme:['choc','shake','dessert']};
+const ORD={Paul:['beer','beer','crisps','snack'],Caroline:['choc','choc','dessert'],Ian:['wine'],Sally:['wine','tea'],Peter:['wine','coffee'],Pauline:['wine','dessert'],Nicola:['coffee','wine'],Chris:['beer','coffee'],Edward:['cola','beer','snack'],George:['shake','cola'],Ruben:['lemon','beer'],Esme:['choc','shake','dessert']};
 const TALK={
  Paul:["Pompey on Sunday? Same seats, same pies. Don't be late this time.","Did you see that last-minute winner? I nearly fell off the sofa.","If anyone says the word Southampton in here, they're barred."],
  Caroline:["Have you eaten today, darling? Properly, I mean.","I'll be judging the presentation. Just so you know.","You look tired. Are you sleeping? Mum question, sorry."],
@@ -934,8 +934,8 @@ const TALK={
  Sally:["Same tennis tournament next summer, you and me? I'm still better at volleys than you.","Afternoon tea, darling. It's practically the law.","You were such a sweet little boy. Now look at you, running a café."],
  Peter:["Pauline's just parking. Well, she's supervising me parking.","Coffee for me, then I'll fall asleep in the chair. Tradition."],
  Pauline:["Peter's with me, don't worry, he's behaving.","Is that a dessert menu? Don't tell Peter."],
- Nikola:["Chris is right behind me, he's looking at the football scores.","Your mum says you work too hard. I agree with her."],
- Chris:["Did you see the Pompey score? Unreal.","Nikola's already ordered for me, hasn't she?"],
+ Nicola:["Chris is right behind me, he's looking at the football scores.","Your mum says you work too hard. I agree with her."],
+ Chris:["Did you see the Pompey score? Unreal.","Nicola's already ordered for me, hasn't she?"],
  Edward:["Have you played GTA 6 yet? I haven't slept. At all.","Bet you can't beat me at rock, paper, scissors."],
  George:["Erm… hi. I'm definitely eighteen, by the way.","Can I just have a… cheeky pint? No? Okay."],
  Ruben:["Football trivia, cuz. Get it wrong and you're buying.","Pompey till I die. You?"],
@@ -948,7 +948,7 @@ function startCafe(){$('cafeT').textContent=S.cafe;C={served:0,jail:null,queue:[
   $('bottles').innerHTML=Array.from({length:16},(_,k)=>`<i style="position:absolute;left:${14+(k%8)*22}px;top:${k<8?16:54}px;width:10px;height:24px;border-radius:3px 3px 2px 2px;background:${['#2f6b43','#7a1c2c','#c8a040','#3a5a8a'][k%4]}"></i>`).join('');
   nextGuest()}
 function pickGuest(){if(C.queue.length)return C.queue.shift();const names=Object.keys(FAM).filter(n=>!(C.jail&&C.jail.n===n)&&n!==C.last);const n=rnd(names);
-  if(n==='Nikola')C.queue.push('Chris');if(n==='Peter')C.queue.push('Pauline');return n}
+  if(n==='Nicola')C.queue.push('Chris');if(n==='Peter')C.queue.push('Pauline');return n}
 function nextGuest(){const n=pickGuest();C.last=n;const f=FAM[n];let o=rnd(ORD[n]);let sneaky=false;if(n==='George'&&Math.random()<.6){o='beer';sneaky=true}if(n==='Esme'&&Math.random()<.2){o='wine';sneaky=true}
   C.cur={n,f,o,sneaky,checked:false};portrait($('cafC'),f.L);$('cW').textContent=`${n} · ${f.r}`;$('cafeS').textContent=`${C.served} served`;
   $('cO').textContent=rnd(TALK[n]);const P=$('cafP');P.innerHTML='';
@@ -1014,9 +1014,9 @@ function mugSVG(b){const top=128-b.milk*.8;const col=b.cocoa?'#6b3a24':'#f4ede0'
   if(b.cream)s+=`<path d="M38 ${top} q32 -34 64 0z" fill="#fff"/>`;for(let k=0;k<b.mm;k++)s+=`<rect x="${42+(k*14)%56}" y="${top-8-Math.floor(k/4)*8-(b.cream?14:0)}" width="12" height="10" rx="3" fill="${k%2?'#fff':'#ffd6e0'}" stroke="#eee"/>`;
   if(b.spr)for(let k=0;k<10;k++)s+=`<rect x="${44+(k*11)%52}" y="${top-12-(k%3)*5-(b.cream?10:0)}" width="5" height="2" fill="${['#ff5a8a','#5ad2ff','#ffd25a'][k%3]}"/>`;
   s+=`<path d="M55 30 q6 -10 0 -20 M75 30 q6 -10 0 -20" stroke="rgba(200,200,200,.6)" stroke-width="3" fill="none"/>`;return s}
-function checkID(){const c=C.cur;c.checked=true;const P=$('cafP');P.insertAdjacentHTML('afterbegin',`<div class="idcard"><canvas width="60" height="74" id="idP"></canvas><div><b>${esc((c.n+' '+(['Ian','Sally'].includes(c.n)?'Forbes':['Nikola','Chris','Ruben','Esme'].includes(c.n)?'Gillam':'Simpson')).toUpperCase())}</b>Age ${c.f.age}</div></div>`);portrait($('idP'),c.f.L);
+function checkID(){const c=C.cur;c.checked=true;const P=$('cafP');P.insertAdjacentHTML('afterbegin',`<div class="idcard"><canvas width="60" height="74" id="idP"></canvas><div><b>${esc((c.n+' '+(['Ian','Sally'].includes(c.n)?'Forbes':['Nicola','Chris','Ruben','Esme'].includes(c.n)?'Gillam':'Simpson')).toUpperCase())}</b>Age ${c.f.age}</div></div>`);portrait($('idP'),c.f.L);
   if(c.f.age<18&&DR[c.o].alc){P.insertAdjacentHTML('afterbegin','<div class="busted">BUSTED!</div>');$('cO').textContent=c.n==='George'?"Nooo! It was for Edward, I swear!":"Okay, okay… a lemonade then?";sfx('whistle');coins(3);toJail(c.n);setTimeout(nextGuest,2600);return}
-  const huff={Paul:"I'm your DAD, Joseph.",Caroline:'Darling. I gave birth to you.',Ian:'Young man, I served in the Royal Navy.',Sally:'Oh, you are cheeky! I love it.',Peter:"I'm your grandfather!",Pauline:"How lovely, I haven't been asked in years!",Nikola:"I'm your auntie, you goose.",Chris:'Fair enough, here you go.',Edward:'Eighteen! Told you.',Ruben:'Nineteen. Happy now, cuz?',George:'For a cola? Weird, but okay.',Esme:"It's a hot chocolate, Joseph."};
+  const huff={Paul:"I'm your DAD, Joseph.",Caroline:'Darling. I gave birth to you.',Ian:'Young man, I served in the Royal Navy.',Sally:'Oh, you are cheeky! I love it.',Peter:"I'm your grandfather!",Pauline:"How lovely, I haven't been asked in years!",Nicola:"I'm your auntie, you goose.",Chris:'Fair enough, here you go.',Edward:'Eighteen! Told you.',Ruben:'Nineteen. Happy now, cuz?',George:'For a cola? Weird, but okay.',Esme:"It's a hot chocolate, Joseph."};
   $('cO').textContent=huff[c.n]||'Here you go.';setTimeout(()=>{P.querySelector('.idcard')&&P.querySelector('.idcard').remove()},2200)}
 function judge(ok,why){const c=C.cur;clearInterval(pourT);
   if(DR[c.o].alc&&c.f.age<18&&!c.checked){$('cO').textContent='Yesss! Cheers, bro!';fail('george');setTimeout(()=>{toJail(c.n);nextGuest()},2200);return}
