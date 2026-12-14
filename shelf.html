@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Simpson & Forbes Memory Library</title>
+<meta name="claude:search" content="A family memory library: a shelf of five illustrated scrapbook books, one for each year, that open into 3D page-turning flipbooks. It opens with a confetti burst and a celebration headline; each page is a collage of polaroids, photobooth strips, washi tape, stickers, letters and passport-style stamps marking where and when each memory happened, with a narrator caption. Like a digital photo album, journey journal or love-story flipbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;800;900&family=Special+Elite&family=Shrikhand&family=Anton&family=DM+Serif+Display&family=Pacifico&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#23271f;--bg2:#4a4232;--goldl:#b9a273;--red:#c42b3b;--ink:#2c2420;--gold:#f0c75e;--paper:#fbf7ef}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#5b4d33,var(--bg) 62%,#181a15);color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.view{position:fixed;inset:0;transition:opacity .6s,transform .6s}
+.view.off{opacity:0;pointer-events:none;transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.narr{display:none!important}.hidden{display:none!important}.rnav{padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
+</style>
+</head>
+<body>
+
+<style>
+/* ---------- leather covers ---------- */
+.cv{position:absolute;inset:0;border-radius:3px 10px 10px 3px;overflow:hidden;background:var(--c);color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--s)*.045);text-align:center}
+.cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8%;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 70%,rgba(255,255,255,.12));z-index:2}
+.cv::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 35% 25%,rgba(255,255,255,.14),transparent 55%),radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.5px) 0 0/5px 5px;pointer-events:none;z-index:2}
+.cv .fr{position:absolute;inset:6% 7% 6% 12%;border:2px solid var(--goldl);border-radius:4px}
+.cv .fr::after{content:"";position:absolute;inset:5px;border:1px solid rgba(185,162,115,.45);border-radius:2px}
+.cv>*:not(.fr){position:relative;z-index:1;margin-left:5%}
+.cv .ln{width:48%;height:10px;border-top:2px solid var(--goldl);border-bottom:2px solid var(--goldl)}
+.cv .nm{font:500 calc(var(--s)*.08)/1 Fraunces,Georgia,serif;letter-spacing:.05em}
+.cv .y{font:600 calc(var(--s)*.22)/.9 Fraunces,Georgia,serif;font-variant-numeric:oldstyle-nums}
+.cv .dia{width:calc(var(--s)*.06);height:calc(var(--s)*.1);background:var(--goldl);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.cv .vol{font:700 calc(var(--s)*.048)/1 Nunito;letter-spacing:.14em}
+.cv .sb{font:italic 400 calc(var(--s)*.05)/1.2 Fraunces,Georgia,serif;opacity:.85;max-width:70%}
+</style>
+
+<style>
+/* ---------- library shelf ---------- */
+#shelf{overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 12px max(20px,env(safe-area-inset-bottom))}
+.sh-h{text-align:center;padding:52px 20px 14px;color:#e9dcb8}
+.sh-h h1{margin:0;font:600 clamp(30px,8vw,44px)/1.05 Fraunces,Georgia,serif}
+.sh-h .yrs{font:italic 400 19px Fraunces,Georgia,serif;color:var(--goldl);margin-top:4px}
+.sh-h p{margin:6px 0 0;font-size:15px;color:#cfc6ae}
+.case{--sh:min(250px,33vh);--sw:calc(var(--sh)*.235);width:min(96vw,560px);flex:none;background:linear-gradient(90deg,#3d2a1b,#5a3d26 6%,#4a321f 94%,#3a271a);border-radius:10px;padding:12px 12px 0;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.08);position:relative}
+.case::before{content:"";position:absolute;left:50%;top:-30px;width:70%;height:120px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgba(255,214,140,.28),transparent 70%);pointer-events:none}
+.row{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:5px;padding:16px 10px 0;background:linear-gradient(#1f1610,#2e2117 60%,#3a2a1c);border-radius:4px 4px 0 0;box-shadow:inset 0 10px 18px rgba(0,0,0,.55)}
+.row.r2{margin-top:0;min-height:calc(var(--sh)*.55);justify-content:space-around;align-items:flex-end;gap:10px}
+.plank{height:18px;background:linear-gradient(#8a6040,#6b4a30 40%,#4c331f);border-radius:0 0 3px 3px;box-shadow:0 6px 10px rgba(0,0,0,.4);margin:0 -12px;position:relative;z-index:2}
+.sp{--c:#475a46;--t:#e9dcb8;flex:none;width:var(--sw);height:var(--sh);border:0;padding:0;background:var(--c);color:var(--t);border-radius:3px 3px 1px 1px;position:relative;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;box-shadow:inset 3px 0 6px rgba(255,255,255,.12),inset -5px 0 8px rgba(0,0,0,.35),2px 0 4px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12% 0 10%}
+.sp:nth-child(2){height:calc(var(--sh)*.95)}.sp:nth-child(4){height:calc(var(--sh)*.97)}
+.sp::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--goldl);border-radius:2px;pointer-events:none}
+.sp::after{content:"";position:absolute;left:0;right:0;top:22%;height:7px;background:linear-gradient(rgba(255,255,255,.15),rgba(0,0,0,.25));box-shadow:0 calc(var(--sh)*.5) 0 rgba(0,0,0,.18)}
+.sp:hover,.sp:focus-visible{transform:translateY(-10px)}
+.sp.pull{transform:translateY(-34px) scale(1.06);box-shadow:0 20px 30px rgba(0,0,0,.5)}
+.sp .ln{width:62%;height:7px;border-top:1.5px solid var(--goldl);border-bottom:1.5px solid var(--goldl)}
+.sp .nm{font:500 calc(var(--sw)*.17)/1 Fraunces,Georgia,serif;letter-spacing:.03em}
+.sp .y{writing-mode:vertical-rl;transform:rotate(180deg);font:600 calc(var(--sw)*.5)/1 Fraunces,Georgia,serif;font-variant-numeric:oldstyle-nums}
+.sp .dia{width:calc(var(--sw)*.16);height:calc(var(--sw)*.26);background:var(--goldl);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.sp .vol{font:800 calc(var(--sw)*.14)/1 Nunito;letter-spacing:.08em}
+.lean{flex:none;width:calc(var(--sw)*.8);height:calc(var(--sh)*.8);background:#7a6a4a;border-radius:3px;transform-origin:bottom left;transform:rotate(9deg) translateX(4px);box-shadow:inset -4px 0 6px rgba(0,0,0,.3)}
+.deco{flex:none;display:block}
+.frame{width:calc(var(--sh)*.36);aspect-ratio:.8;background:#c9a96a;padding:6px;border-radius:2px;box-shadow:0 6px 12px rgba(0,0,0,.5);transform:rotate(-3deg)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;border:2px solid #3b2a1d}
+.hint{margin-top:16px;text-align:center;color:#cfc6ae;font:italic 17px Fraunces,Georgia,serif}
+.cur{margin-top:6px;text-align:center;color:#a99f86;font-size:14px}
+.again{margin-top:10px;border:1px solid var(--goldl);background:none;color:#e9dcb8;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:800;font-size:14px}
+</style>
+<section id="shelf" class="view off" aria-label="The library">
+<button id="toTown" style="position:absolute;top:max(12px,env(safe-area-inset-top));left:14px;z-index:7;border:0;border-radius:999px;background:#fff;color:#3a2550;font-weight:900;padding:10px 14px;min-height:44px">‹ Library</button>
+  <div class="sh-h"><h1 id="shT">The Joseph Archives</h1><div class="yrs" id="shY">2022–2026</div><p id="shS">Five years. Countless memories. A life still being written.</p></div>
+  <div class="case">
+    <div class="row" id="track"></div><div class="plank"></div>
+    <div class="row r2" id="decor"></div><div class="plank"></div>
+  </div>
+  <div class="hint">Pick a book to open it</div>
+  <div class="cur" id="cur">Curated with love, by Malvika</div>
+  <button class="again" id="again">Talk to Malvika again</button>
+  <div id="dots" hidden></div>
+</section>
+
+<style>
+/* ---------- Malvika ---------- */
+#intro{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:20px 14px max(20px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 20%,rgba(255,214,140,.22),transparent 60%)}
+.mvwrap{flex:1;display:flex;align-items:flex-end;justify-content:center;width:100%;min-height:0}
+.mv{height:min(46vh,380px);aspect-ratio:200/250;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.mv svg{width:100%;height:100%;display:block}
+.eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.mo{display:none}.talk .mo{display:inline;animation:mouth .25s infinite alternate}.talk .ms{display:none}
+@keyframes mouth{to{transform:scaleY(.4)}}
+.mo{transform-origin:center;transform-box:fill-box}
+.speech{width:min(560px,100%);background:#fbf6ea;color:#2c2420;border-radius:22px;padding:16px 18px 12px;box-shadow:0 14px 30px rgba(0,0,0,.45);position:relative;margin-top:-6px}
+.speech::before{content:"";position:absolute;top:-12px;left:50%;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom-color:#fbf6ea}
+.speech b{font:600 15px Fraunces,Georgia,serif;color:#7a2f3a}
+.speech p{margin:4px 0 10px;font:500 clamp(18px,4.6vw,21px)/1.4 Fraunces,Georgia,serif;min-height:3.6em}
+.srow{display:flex;align-items:center;gap:10px}
+.pdots{flex:1;display:flex;gap:5px;flex-wrap:wrap}.pdots i{flex:none;width:8px;height:8px;border-radius:50%;background:#d8cdb6}.pdots i.on{background:#7a2f3a}
+.srow button{border:0;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:900;font-size:14px}
+#mvSkip{background:none;color:#8a7f6a}
+#mvNext{background:#7a2f3a;color:#fff}
+#mvVoice{background:#efe6d3;color:#7a2f3a}
+</style>
+<section id="intro" class="view off" aria-label="Meet Malvika">
+  <div class="mvwrap"><div class="mv" id="mv"></div></div>
+  <div class="speech"><b>Malvika · your virtual librarian</b><p id="mvTxt"></p>
+    <div class="srow"><div class="pdots" id="pdots"></div><button id="mvVoice" aria-pressed="true">Voice on</button><button id="mvSkip" hidden>Skip</button><button id="mvNext">Next ›</button></div></div>
+</section>
+
+<style>
+/* ---------- reader ---------- */
+#reader{display:flex;flex-direction:column}
+.rbar{display:flex;align-items:center;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 14px 0;gap:10px}
+.rbar button{border:0;background:rgba(255,255,255,.95);color:var(--bg);border-radius:999px;padding:10px 16px;font-weight:900;min-height:44px}
+.rbar b{font:400 26px Anton,sans-serif;letter-spacing:.04em}
+.stage{flex:1;display:grid;place-items:center;perspective:2000px;padding:10px}
+.book{--s:min(84vw,calc((100vh - 270px)*.72),430px);width:var(--s);aspect-ratio:.72;position:relative;transform-style:preserve-3d}
+.stack{position:absolute;inset:0;transform:translate(10px,6px);border-radius:4px 14px 14px 4px;background:#e9e3d6;box-shadow:4px 4px 0 #d6cfbf,8px 8px 0 #c9c1af,0 30px 40px rgba(20,20,60,.45)}
+.pg{position:absolute;inset:0;border-radius:4px 14px 14px 4px;transform-origin:left center;transition:transform 1.05s cubic-bezier(.6,.05,.3,1);backface-visibility:hidden;overflow:hidden;color:var(--ink);box-shadow:inset 10px 0 14px -8px rgba(0,0,0,.25)}
+.pg.gone{transform:rotateY(-172deg);pointer-events:none}
+.pg.under{pointer-events:none}
+.rnav{display:flex;justify-content:center;gap:16px;padding-bottom:8px}
+.rnav button{width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:var(--bg);font-size:24px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.rnav button:disabled{opacity:.3}
+.narr{padding:0 12px max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center}
+.bubble{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.97);color:var(--ink);border-radius:20px;padding:9px 10px;width:min(560px,100%);box-shadow:0 8px 20px rgba(0,0,0,.25);min-height:62px}
+.mic{flex:none;width:46px;height:46px;border-radius:50%;background:#efe1c4;overflow:hidden;border:2px solid #7a2f3a}
+.mic svg{width:100%;height:100%;display:block}
+.say{flex:1;font-weight:700;font-size:14.5px;line-height:1.35}
+.say i{display:block;font-style:normal;font-size:12px;color:var(--red);font-weight:900}
+.voice{flex:none;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:900;min-height:44px}
+.voice[aria-pressed=true]{background:var(--red);color:#fff}
+.talking .mic{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(196,43,59,.25)}}
+</style>
+<section id="reader" class="view off" aria-label="Memory book">
+  <div class="rbar"><button id="back">‹ Shelf</button><b id="rYear"></b><span style="width:46px"></span></div>
+  <div class="stage"><div class="book" id="book"></div></div>
+  <div class="rnav"><button id="prev" aria-label="Previous page">‹</button><button id="next" aria-label="Next page">›</button></div>
+  <div class="narr"><div class="bubble" id="bubble">
+    <div class="mic" id="mini" aria-hidden="true"></div>
+    <div class="say"><i>Malvika</i><span id="say"></span></div>
+    <button class="voice" id="voice" aria-pressed="true">Voice on</button>
+  </div></div>
+</section>
+
+<style>
+/* ---------- page backgrounds ---------- */
+.in{position:absolute;inset:0;padding:5% 5% 5% 8%;display:flex;flex-direction:column}
+.b-paper{background:#f8f3e8 radial-gradient(ellipse at 70% 20%,#fff,transparent 60%)}
+.b-lined{background:#fbf8f0 repeating-linear-gradient(transparent 0 calc(var(--s)*.06),#c3d6ee calc(var(--s)*.06) calc(var(--s)*.06 + 1px))}
+.b-dots{background:#fbf8f2 radial-gradient(#cfc6b6 1px,transparent 1.5px) 0 0/14px 14px}
+.b-pink{background:#f6d3da radial-gradient(ellipse at 30% 10%,#fbe6ea,transparent 60%)}
+.b-kraft{background:#c8a271 repeating-linear-gradient(80deg,rgba(255,255,255,.06) 0 3px,transparent 3px 9px)}
+.b-gingham{background-color:#fff;background-image:linear-gradient(90deg,rgba(238,120,145,.35) 50%,transparent 50%),linear-gradient(rgba(238,120,145,.35) 50%,transparent 50%);background-size:26px 26px}
+.b-tartan{background-color:#1d4a39;background-image:repeating-linear-gradient(90deg,rgba(18,36,86,.6) 0 26px,transparent 26px 52px),repeating-linear-gradient(0deg,rgba(18,36,86,.6) 0 26px,transparent 26px 52px),repeating-linear-gradient(90deg,transparent 0 11px,rgba(240,199,94,.5) 11px 13px,transparent 13px 52px),repeating-linear-gradient(0deg,transparent 0 11px,rgba(240,199,94,.5) 11px 13px,transparent 13px 52px)}
+.b-film{background:#24232b}
+.b-snow{background:radial-gradient(circle at 20% 30%,#fff 0 2px,transparent 3px) 0 0/38px 38px,radial-gradient(circle at 70% 70%,#fff 0 1.5px,transparent 2.5px) 0 0/27px 27px,linear-gradient(#b9d2ec,#eef4fb)}
+.b-words{background:#efe6d6}
+.b-tiles{background-color:#f3e9d2;background-image:radial-gradient(circle,#e0a33a 0 3px,transparent 4px),radial-gradient(circle,transparent 9px,#2f5d9a 10px 12px,transparent 13px),linear-gradient(45deg,transparent 46%,rgba(47,93,154,.3) 47% 53%,transparent 54%),linear-gradient(-45deg,transparent 46%,rgba(47,93,154,.3) 47% 53%,transparent 54%);background-size:44px 44px}
+.b-night{background:radial-gradient(ellipse at 50% 30%,#2a2440,#121019)}
+.phone{position:absolute;left:24%;right:24%;top:19%;bottom:15%;background:#0d0d10;border-radius:24px;padding:7px;box-shadow:0 14px 28px rgba(0,0,0,.6),inset 0 0 0 2px #333;border:0;cursor:pointer;z-index:2;transform:rotate(-3deg)}
+.phone .ph{height:100%;border-radius:18px;background:#000}
+.phone .ph img{object-position:50% 0}
+.b-map{background:#f6efe0 radial-gradient(#e3d6bd 1px,transparent 1.5px) 0 0/16px 16px}
+.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.dt{position:absolute;top:6%;right:-6%;background:#c42b3b;color:#fff;font:400 calc(var(--s)*.03)/1 "Special Elite",monospace;padding:4px 6px;border-radius:3px;transform:rotate(8deg);z-index:4;box-shadow:0 2px 4px rgba(0,0,0,.3);white-space:nowrap}
+.feat{position:absolute;left:19%;right:17%;top:19%;background:#fff;padding:3.5% 3.5% 12%;box-shadow:0 10px 22px rgba(0,0,0,.35);transform:rotate(-2deg);z-index:2;border:0;cursor:pointer}
+.feat .ph{aspect-ratio:4/5}
+.feat.land{left:10%;right:8%}.feat.land .ph{aspect-ratio:4/3}
+.feat b{position:absolute;bottom:2%;left:0;right:0;text-align:center;font:700 calc(var(--s)*.055) Caveat,cursive;color:#333}
+
+.words{position:absolute;inset:-4%;font:400 calc(var(--s)*.06)/1.05 "DM Serif Display",serif;color:#2c2420;opacity:.85;word-spacing:2px;overflow:hidden;text-align:justify}
+.words span:nth-child(3n){font-style:italic}
+.words span:nth-child(5n){background:#2c2420;color:#efe6d6;padding:0 2px}
+</style>
+
+<style>
+/* ---------- collage pieces ---------- */
+.hd{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;position:relative;z-index:3}
+.hd span{display:inline-grid;place-items:center;min-width:calc(var(--s)*.065);height:calc(var(--s)*.08);padding:0 2px;background:#fff;color:#222;border-radius:4px;font:400 calc(var(--s)*.052) "Special Elite",monospace;box-shadow:0 2px 0 #bbb,0 3px 5px rgba(0,0,0,.2)}
+.hd .sp{background:none;box-shadow:none;min-width:6px}
+.big{font:400 calc(var(--s)*.13)/.95 Anton,sans-serif;text-align:center;color:#1f1a17;letter-spacing:.01em;position:relative;z-index:3}
+.dk .big{color:#fff}
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g1,#f1d4de),var(--g2,#d5e0f3));display:grid;place-items:center}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .cam{width:28%;max-width:40px;opacity:.45}
+.pol{position:absolute;background:#fff;padding:3.5% 3.5% 15%;box-shadow:0 6px 14px rgba(0,0,0,.3);border:0;cursor:pointer;z-index:2}
+.pol .ph{aspect-ratio:1}
+.pol b{position:absolute;bottom:1%;left:0;right:0;font:700 calc(var(--s)*.045) Caveat,cursive;color:#333;text-align:center;line-height:1.5}
+.tape{position:absolute;top:-6%;left:50%;width:42%;height:11%;margin-left:-21%;transform:rotate(-4deg);z-index:3;background:rgba(255,205,215,.85)}
+.tape.t1{background:rgba(185,222,245,.85)}.tape.t2{background:rgba(250,228,150,.85)}
+.note{position:relative;z-index:3;background:#fffdf6;padding:3% 5%;font:700 calc(var(--s)*.048)/1.15 Caveat,cursive;color:#3a2f2a;box-shadow:0 4px 10px rgba(0,0,0,.2);transform:rotate(-1.5deg);align-self:center;max-width:92%}
+.torn{clip-path:polygon(0 4%,6% 0,12% 5%,20% 1%,28% 5%,36% 0,44% 4%,52% 1%,60% 5%,68% 0,76% 4%,84% 1%,92% 5%,100% 2%,100% 96%,92% 100%,84% 95%,76% 99%,68% 95%,60% 100%,52% 96%,44% 100%,36% 95%,28% 99%,20% 95%,12% 100%,6% 96%,0 99%)}
+.stk{position:absolute;pointer-events:none;z-index:4}
+.stamp{position:relative;align-self:center;margin:4px auto 0;z-index:5;border:2px dashed currentColor;border-radius:8px;padding:3px 8px;font:400 calc(var(--s)*.03)/1.25 "Special Elite",monospace;color:#b0233a;background:rgba(255,255,255,.9);transform:rotate(-6deg);text-align:center;max-width:58%;display:flex;gap:5px;align-items:center}
+.stamp svg{width:12px;flex:none}
+.stamp.blank{color:#8a8095}
+.strip{position:absolute;background:#111;padding:2.5%;display:flex;flex-direction:column;gap:3%;box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:2;cursor:pointer;border:0}
+.strip .ph{flex:1;aspect-ratio:1.1}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3%;margin:3% 0;position:relative;z-index:2}
+.grid .ph{height:100%;box-shadow:0 3px 8px rgba(0,0,0,.25);border:4px solid #fff}
+.letter{position:absolute;left:12%;right:7%;top:9%;bottom:24%;background:#fffdf6 repeating-linear-gradient(transparent 0 calc(var(--s)*.055),#d6e2f2 calc(var(--s)*.055) calc(var(--s)*.055 + 1px));padding:5% 7%;box-shadow:0 6px 16px rgba(0,0,0,.3);transform:rotate(1.2deg);z-index:2;color:#2c2420}
+.letter h3{margin:0 0 3%;font:400 calc(var(--s)*.07) Pacifico,cursive;color:#b0233a;font-weight:400}
+.letter p{margin:0;font:700 calc(var(--s)*.05)/1.12 Caveat,cursive}
+.letter .sg{margin-top:4%;text-align:right;font:700 calc(var(--s)*.055) Caveat,cursive;color:#b0233a}
+.perf{position:absolute;left:0;right:0;height:5%;background:repeating-linear-gradient(90deg,transparent 0 6%,#fff3 6% 11%);}
+.vids{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6%;position:relative;z-index:2}
+.vid{border:0;padding:0;cursor:pointer;border:5px solid #f3efe6;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.vid .ph{aspect-ratio:16/9;background:linear-gradient(135deg,#3a3550,#1c1b24)}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:22%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.play span::after{content:"";border-left:14px solid #c42b3b;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.vcap{position:absolute;left:6px;bottom:4px;font:700 calc(var(--s)*.045) Caveat,cursive;color:#fff;text-shadow:0 1px 4px #000;z-index:2}
+.pn{position:absolute;bottom:2%;right:4%;font:700 calc(var(--s)*.04) Caveat,cursive;opacity:.6;z-index:5}
+.dk .pn{color:#fff}
+</style>
+
+<style>
+.banner{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#5b4d33,#23271f 70%);transition:opacity .8s;cursor:pointer}
+.banner.hide{opacity:0;pointer-events:none}
+.banner h1{margin:0 auto;font:400 clamp(36px,9.5vw,70px)/1.08 Shrikhand,cursive;color:#fbf1d8;text-shadow:0 4px 0 #7a2f3a,0 12px 26px rgba(0,0,0,.35);max-width:13ch;animation:pop 1s cubic-bezier(.2,1.6,.4,1) both}
+.banner p{font:700 26px Caveat,cursive;color:var(--gold);margin:18px 0 0;animation:pop .9s .6s both}
+@keyframes pop{from{transform:scale(.3) rotate(-6deg);opacity:0}}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:9}
+.lb{position:fixed;inset:0;z-index:10;background:rgba(20,20,40,.94);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb figure{margin:0;text-align:center;max-width:100%}
+.lb img,.lb video{max-width:100%;max-height:74vh;border:8px solid #fff;border-radius:4px;background:#000}
+.lb figcaption{font:700 26px Caveat,cursive;margin-top:8px}
+.lb .where{font:400 14px "Special Elite",monospace;color:var(--gold)}
+.lb .x{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#333;font-size:22px}
+</style>
+<div class="banner" id="banner" role="button" tabindex="0"><div><h1 id="bannerTxt">Hello, my dearest</h1><p id="bannerSub">Tap to come inside</p></div></div>
+<style>
+.mus{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:7;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--red);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.mus svg{width:22px}
+.mus[aria-pressed=true]{animation:spin 6s linear infinite}
+.mus[aria-pressed=false]::after{content:"";position:absolute;width:30px;height:3px;background:var(--red);transform:rotate(-45deg);border-radius:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<button class="mus" id="mus" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v11.6A3.5 3.5 0 1 0 11 18V8h7V3z"/></svg></button>
+<canvas id="conf" aria-hidden="true"></canvas>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Memory up close"><button class="x" id="lbx" aria-label="Close">✕</button><figure id="lbf"></figure></div>
+
+<script id="emb__MEDIA">window.__MEDIA={"title":"The Joseph Archives","banner":"Hello, my dearest","shelfTitle":"The Joseph Archives","shelfSub":"Five years. Countless memories. A life still being written.","books":[{"year":"2022","cover":{"style":"heart","top":"the journey","big":"2022","sub":"March to November"},"pages":[{"layout":"feature","bg":"map","title":"MARCH","when":"20 March 2022","note":"Where our 2022 journey begins: big smiles with Grandma and Grandad.","photos":[{"src":"2022/00-march-grandparents.jpg","cap":"With Dad's parents","when":"20 Mar","pos":"50% 40%"}],"say":"Our journey through 2022 begins on the twentieth of March, with Joseph and his dad's parents, all smiles."},{"layout":"polaroids","bg":"map","title":"AUGUST","when":"August 2022","note":"A flight with Mum, a new friend and a blast from the past.","photos":[{"src":"2022/01-mum-plane.jpg","cap":"Flying with Mum","when":"7 Aug","place":"Up in the air","pos":"50% 35%"},{"src":"2022/02-horse.jpg","cap":"Making a friend","when":"24 Aug","pos":"40% 50%"},{"src":"2022/03-baby.jpg","cap":"Little Joseph","when":"26 Aug","pos":"50% 40%"}],"say":"Then came August. On the seventh, Joseph and his mum took off on a flight together. On the twenty fourth he made friends with a horse. And on the twenty sixth, this little throwback turned up: baby Joseph!"},{"layout":"feature","bg":"pink","title":"SEPTEMBER","when":"8 Sept 2022","note":"Sunshine, garden chairs and Grandma.","photos":[{"src":"2022/04-grandma-lawn.jpg","cap":"Garden days with Grandma","when":"8 Sept"}],"say":"In September, an old treasure: Grandma and little Joseph, sitting on the lawn in the sunshine."},{"layout":"trio","bg":"kraft","title":"OCTOBER","when":"October 2022","note":"Family lunches and coffee runs.","photos":[{"src":"2022/05-brothers-table.jpg","cap":"Joseph, George & Eddie","when":"20 Oct"},{"src":"2022/06-dad-eddie.jpg","cap":"With Dad & Eddie","when":"20 Oct","pos":"50% 30%"},{"src":"2022/07-coffee.jpg","cap":"Coffee with Granny & Grandad","when":"22 Oct","pos":"50% 30%"}],"say":"October was all about family. On the twentieth, lunch with George and Eddie, and a photo with Dad and Eddie. Two days later, coffee with Granny and Grandad."},{"layout":"duo","bg":"tartan","title":"NOVEMBER","when":"14 Nov 2022","place":"London","photos":[{"src":"2022/08-medals.jpg","cap":"Grandad in his navy jacket","when":"14 Nov","pos":"50% 25%"},{"src":"2022/09-trafalgar.jpg","cap":"The three brothers","when":"14 Nov","place":"Trafalgar Square"}],"say":"The fourteenth of November. Grandad wore his navy jacket and medals, standing proud with Grandma. And the three brothers sat together at Trafalgar Square."},{"layout":"feature","bg":"film","title":"POMPEY","place":"Fratton Park, Portsmouth","note":"Match night!","photos":[{"src":"2022/10-portsmouth.jpg","cap":"We are Portsmouth","place":"Fratton Park"}],"say":"And one more stop on the journey: match night at Fratton Park in Portsmouth."}]},{"year":"2023","cover":{"sub":"The year in Spain"},"pages":[{"layout":"feature","bg":"snow","title":"JANUARY","when":"1 Jan 2023","note":"New Year's Day, the whole family together.","photos":[{"src":"2023/01-family.jpg","cap":"All of us","when":"1 Jan","land":true}],"say":"2023 begins on New Year's Day, with the whole family squeezed into one photo."},{"layout":"duo","bg":"lined","title":"MOMENTS","when":"January 2023","photos":[{"src":"2023/02-baisey.jpg","cap":"Baisey","when":"6 Jan","pos":"35% 50%"},{"src":"2023/03-quote.jpg","cap":"Words that stayed with him","pos":"50% 40%"}],"say":"On the sixth of January, Baisey the cat, posing as always. And a little quote that really stayed with Joseph."},{"layout":"trio","bg":"tiles","title":"FEBRUARY","when":"February 2023","place":"Madrid","note":"¡Hola, España!","photos":[{"src":"2023/04-parents-feb.jpg","cap":"Mum & Dad","when":"6 Feb"},{"src":"2023/05-plaza-armeria.jpg","cap":"Plaza de la Armería","when":"9 Feb","place":"Madrid"},{"src":"2023/06-madrid.jpg","cap":"Madrid at sunset","when":"9 Feb","place":"Madrid","pos":"50% 45%"}],"say":"February. A night out for Mum and Dad on the sixth, and then, on the ninth, Madrid! The Plaza de la Armería and a golden Madrid sunset."},{"layout":"feature","bg":"tiles","title":"VALENCIA","when":"14 Feb 2023","place":"Valencia Airport","note":"The Spanish exchange adventure begins.","photos":[{"src":"2023/07-valencia-airport.jpg","cap":"With his friend's dad","when":"14 Feb","pos":"50% 40%"}],"say":"On the fourteenth of February, Valencia Airport. Joseph's exchange year in Spain was really happening."},{"layout":"duo","bg":"pink","title":"SPRING","when":"March & April 2023","photos":[{"src":"2023/08-king.jpg","cap":"King Joseph","when":"16 Mar","pos":"50% 30%"},{"src":"2023/09-anna.jpg","cap":"With Anna","when":"23 Apr","pos":"50% 30%"}],"say":"In March, a throwback to little King Joseph in his crown and cape. And in April, Joseph with Anna in Spain."},{"layout":"phone","bg":"night","title":"3:51 AM","when":"1 May 2023","note":"Writing randomly #1","photos":[{"src":"2023/10-writing.jpg","cap":"Writing randomly #1","when":"1 May, 3:51 am"}],"say":"The first of May, three fifty one in the morning. Some late-night thoughts Joseph wrote down. Tap the phone to read them."},{"layout":"duo","bg":"kraft","title":"MAY & JUNE","when":"May & June 2023","photos":[{"src":"2023/11-parents-may.jpg","cap":"Mum & Dad","when":"13 May"},{"src":"2023/12-george.jpg","cap":"Superhero George","when":"2 June","pos":"50% 25%"}],"say":"And to finish, sunshine for Mum and Dad on the thirteenth of May, and George as a superhero on the second of June."},{"layout":"feature","bg":"lined","title":"WIMBLEDON","when":"6 July 2023","place":"All England Lawn Tennis Club","note":"Strawberries-and-cream weather on the grass courts.","photos":[{"src":"2023/13-wimbledon.jpg","cap":"A day at Wimbledon","when":"6 July","pos":"50% 50%"}],"say":"July begins at Wimbledon, on the sixth, with a perfect summer day by the grass courts."},{"layout":"duo","bg":"gingham","title":"JULY","when":"July 2023","photos":[{"src":"2023/14-george-tie.jpg","cap":"George gets a tie lesson","when":"10 July","pos":"50% 30%"},{"src":"2023/15-tennis.jpg","cap":"Joseph after tennis","when":"26 July","pos":"60% 35%"}],"say":"On the tenth of July, George got a little help with his tie. And on the twenty sixth, Joseph, fresh off the tennis court."},{"layout":"trio","bg":"kraft","title":"AUGUST","when":"Summer 2023","note":"Silly faces and summer days.","photos":[{"src":"2023/16-mannequin.jpg","cap":"The family (plus two)","when":"27 July","pos":"45% 40%"},{"src":"2023/17-pizza.jpg","cap":"Pizza time","when":"8 Aug","pos":"50% 30%"},{"src":"2023/18-grandma-hat.jpg","cap":"Grandma salutes","when":"19 Aug","place":"National Museum of the Royal Navy","pos":"50% 25%"}],"say":"Late July, the whole family posed with some new mannequin friends. On the eighth of August, pizza time. And on the nineteenth, Grandma saluting in a navy captain's hat."},{"layout":"feature","bg":"tiles","title":"VALENCIA","when":"15 Sept 2023","place":"La Petxina, València","note":"Back in Spain, swinging into autumn.","photos":[{"src":"2023/19-swing.jpg","cap":"Joseph on the swing","when":"15 Sept","land":true,"pos":"45% 50%"}],"say":"In September, back to Valencia. Joseph on a swing in La Petxina, on the fifteenth."},{"layout":"duo","bg":"snow","title":"NOVEMBER","when":"November 2023","photos":[{"src":"2023/20-food.jpg","cap":"Great food","when":"5 Nov"},{"src":"2023/21-kingston.jpg","cap":"Grandpa & Granny","when":"24 Nov","place":"Kingston upon Thames","pos":"55% 40%"}],"say":"And to finish 2023: a delicious dinner on the fifth of November, and Grandpa and Granny by the river in Kingston upon Thames on the twenty fourth."}]},{"year":"2024","cover":{"sub":"Home, Spain and everyone in between"},"pages":[{"layout":"trio","bg":"snow","title":"JANUARY","when":"January 2024","note":"A new year, a cat, and some very old treasures.","photos":[{"src":"2024/01-baisey.jpg","cap":"Baisey & me","when":"1 Jan","pos":"50% 40%"},{"src":"2024/02-baby-teddy.jpg","cap":"Baby Joseph & teddy","when":"2 Jan","pos":"60% 40%"},{"src":"2024/03-grandparents-coffee.jpg","cap":"Coffee with the grandparents","when":"18 Jan"}],"say":""},{"layout":"duo","bg":"tiles","title":"FEBRUARY","when":"11 Feb 2024","photos":[{"src":"2024/04-valencia.jpg","cap":"Back in Valencia","when":"11 Feb","place":"Valencia","pos":"35% 55%"},{"src":"2024/05-ruben-esme.jpg","cap":"Ruben & Esme","when":"11 Feb","place":"UK"}],"say":""},{"layout":"duo","bg":"pink","title":"SPRING","when":"March & April 2024","photos":[{"src":"2024/06-snickers.jpg","cap":"Snickers emergency","when":"3 Mar","pos":"40% 45%"},{"src":"2024/07-george.jpg","cap":"George","when":"14 Apr","pos":"50% 35%"}],"say":""},{"layout":"phone","bg":"night","title":"MAY","when":"8 May 2024","note":"A video call with Anna and her dogs.","photos":[{"src":"2024/08-videocall.jpg","cap":"Video call","when":"8 May"}],"say":""},{"layout":"polaroids","bg":"gingham","title":"SUMMER","when":"May to July 2024","note":"Sunshine, tennis and one very suspicious cherry.","photos":[{"src":"2024/09-mum-granny.jpg","cap":"Mum & Granny","when":"21 May","pos":"50% 30%"},{"src":"2024/10-ruben-racket.jpg","cap":"Ruben's giant racket","when":"20 June","pos":"50% 35%"},{"src":"2024/11-cherry.jpg","cap":"Cherry face","when":"7 July","pos":"50% 50%"}],"say":""},{"layout":"feature","bg":"lined","title":"JULY","when":"21 July 2024","note":"A sea swim to remember.","photos":[{"src":"2024/12-swim.jpg","cap":"Into the sea","when":"21 July","pos":"60% 40%"}],"say":""},{"layout":"trio","bg":"kraft","title":"AUTUMN","when":"September to November 2024","note":"Good food and the people who matter most.","photos":[{"src":"2024/13-eating.jpg","cap":"Lunch, mid-bite","when":"21 Sept","pos":"50% 35%"},{"src":"2024/14-madrid.jpg","cap":"Grandparents, Esme & me","when":"30 Oct","place":"Madrid"},{"src":"2024/15-family-dinner.jpg","cap":"Family dinner","when":"1 Nov"}],"say":""}]},{"year":"2025","cover":{"sub":"The year the Malvika era began"},"pages":[{"layout":"feature","bg":"lined","title":"JANUARY","when":"29 January 2025","note":"Thumbs up. Kevin, less convinced.","photos":[{"src":"2025/01-thumbs-kevin.jpg","cap":"Me & Kevin","when":"29 Jan","pos":"70% 55%"}],"say":""},{"layout":"grid","bg":"pink","title":"FEBRUARY","bottom":"FEB 2025","photos":[{"src":"2025/02-kevin-lights.jpg","cap":"Kevin vs the fairy lights","when":"1 Feb","pos":"65% 30%"},{"src":"2025/03-dumplings.jpg","cap":"Dumpling night","when":"4 Feb","pos":"50% 60%"},{"src":"2025/04-madrid-friend.jpg","cap":"Friends in Madrid","when":"17 Feb","pos":"50% 35%","place":"Madrid"},{"src":"2025/05-anna-dog.jpg","cap":"Anna & her dog","when":"22 Feb","pos":"45% 40%"}],"say":""},{"layout":"trio","bg":"kraft","title":"MARCH","when":"March 2025","note":"A brush, a bottle and a Kevin.","photos":[{"src":"2025/06-brush.jpg","cap":"Saved, for reasons","when":"7 Mar","pos":"50% 35%"},{"src":"2025/07-mini-bottle.jpg","cap":"Tiny bottle, serious face","when":"8 Mar","pos":"50% 40%"},{"src":"2025/08-kevin-kiss.jpg","cap":"Kevin & friend","when":"28 Mar","pos":"50% 35%"}],"say":""},{"layout":"duo","bg":"tiles","title":"APRIL","when":"April 2025","photos":[{"src":"2025/09-chopped.jpg","cap":"Looking chopped","when":"8 Apr","pos":"50% 40%"},{"src":"2025/10-eddie-ian.jpg","cap":"Eddie & Grandad Ian","when":"15 Apr","pos":"45% 45%"}],"say":""},{"layout":"duo","bg":"gingham","title":"MAY","when":"May 2025","photos":[{"src":"2025/11-garden-three.jpg","cap":"The boys & Grandad","when":"7 May","pos":"50% 30%","place":"Grandad's garden"},{"src":"2025/12-parents.jpg","cap":"Mum & Dad","when":"8 May","pos":"50% 35%"}],"say":""},{"layout":"duo","bg":"snow","title":"JUNE","when":"19 June 2025","photos":[{"src":"2025/13-grandparents.jpg","cap":"Grandparents' day","when":"19 June","pos":"50% 35%"},{"src":"2025/14-granny-sally.jpg","cap":"Granny & me","when":"19 June","pos":"50% 40%"}],"say":""},{"layout":"polaroids","bg":"dots","title":"SUMMER","when":"July to September 2025","note":"Mountains, sunshine and one judgemental cow.","photos":[{"src":"2025/15-stick.jpg","cap":"Mountain king","when":"16 July","pos":"50% 35%"},{"src":"2025/16-sun.jpg","cap":"My JoJo in the sun","when":"20 Aug","pos":"50% 40%"},{"src":"2025/17-cow.jpg","cap":"A cow. Staring.","when":"3 Sept","pos":"45% 50%"}],"say":""},{"layout":"trio","bg":"kraft","title":"AUTUMN","when":"September & October 2025","note":"A wounded eye, then off to London.","photos":[{"src":"2025/18-napkin.jpg","cap":"Napkin on the eye","when":"17 Sept","pos":"55% 40%"},{"src":"2025/19-trafalgar.jpg","cap":"Trafalgar Sq.","when":"4 Oct","pos":"45% 35%","place":"London"},{"src":"2025/20-police.jpg","cap":"Same square","when":"4 Oct","pos":"50% 35%","place":"London"}],"say":""},{"layout":"duo","bg":"map","title":"BARCELONA","when":"3 & 4 November 2025","photos":[{"src":"2025/21-sagrada.jpg","cap":"Sagrada Família","when":"3 Nov","pos":"50% 30%","place":"Barcelona"},{"src":"2025/22-liz-jackson.jpg","cap":"Liz & Jackson","when":"4 Nov","pos":"50% 50%","place":"Barcelona Sants"}],"say":""},{"layout":"phone","bg":"night","title":"THE CALL","when":"18 November 2025","note":"The first time you video called me. I was busy talking to Hamsini… and then the Malvika era began.","photos":[{"src":"2025/23-first-call.jpg","cap":"The Malvika era begins","when":"18 Nov","pos":"50% 40%"}],"say":""},{"layout":"feature","bg":"pink","title":"US","when":"22 November 2025","note":"Our very first photo together.","photos":[{"src":"2025/24-first-photo.jpg","cap":"You & me","when":"22 Nov","pos":"50% 30%"}],"say":""},{"layout":"feature","bg":"night","title":"ROSES","when":"28 November 2025","note":"The rose garden at the Royal Hospital. Our second kiss.","photos":[{"src":"2025/25-rose-garden.jpg","cap":"The rose garden","when":"28 Nov","pos":"50% 60%","place":"London"}],"say":""},{"layout":"duo","bg":"snow","title":"DECEMBER","when":"December 2025","photos":[{"src":"2025/26-malvika-face.jpg","cap":"My face, on his phone","when":"16 Dec","pos":"50% 45%"},{"type":"video","src":"2025/27-capcut.mp4","poster":"2025/27-capcut-poster.jpg","cap":"▶ Making CapCuts","when":"25 Dec"}],"say":""},{"layout":"letter","bg":"words","title":"To be continued…","note":"The best year is yet to start.","sign":"M ♥","photos":[],"say":"","word":"us"}]},{"year":"2026","cover":{"sub":"The year you asked me to be yours"},"pages":[{"layout":"duo","bg":"snow","title":"NEW YEAR","when":"1 January 2026","photos":[{"src":"2026/01-eddie-pimple.jpg","cap":"Eddie's forehead guest","when":"1 Jan","pos":"50% 30%"},{"src":"2026/02-couch.jpg","cap":"Couch acrobatics","when":"1 Jan","pos":"60% 35%","place":"Grandparents' house"}],"say":""},{"layout":"feature","bg":"pink","title":"THE QUESTION","when":"5 January 2026","note":"Richmond Park. You asked me to be your girlfriend, and the deer were our witnesses.","photos":[{"src":"2026/03-richmond-deer.jpg","cap":"Richmond Park","when":"5 Jan","pos":"55% 50%","place":"London"}],"say":""},{"layout":"duo","bg":"gingham","title":"FEBRUARY","when":"February 2026","photos":[{"src":"2026/04-makeup.jpg","cap":"Makeup by Malvika","when":"2 Feb","pos":"45% 35%"},{"src":"2026/05-call-feb.jpg","cap":"Late-night call","when":"5 Feb","pos":"50% 45%"}],"say":""},{"layout":"duo","bg":"night","title":"MARCH","when":"7 March 2026","photos":[{"src":"2026/06-floor.jpg","cap":"Mid-call, bum to the camera","when":"7 Mar","pos":"45% 70%"},{"src":"2026/07-indian-attire.jpg","cap":"Malvika in all her glory","when":"7 Mar","pos":"50% 40%"}],"say":""},{"layout":"trio","bg":"kraft","title":"APRIL","when":"April 2026","note":"A dead laptop, Easter, and very serious 'project' research.","photos":[{"src":"2026/08-dell.jpg","cap":"RIP, old Dell","when":"2 Apr","pos":"50% 50%"},{"src":"2026/09-easter.jpg","cap":"Easter","when":"4 Apr","pos":"45% 40%"},{"src":"2026/10-amsterdam.jpg","cap":"Amsterdam 'project'","when":"14 Apr","pos":"40% 40%","place":"Amsterdam"}],"say":""},{"layout":"trio","bg":"dots","title":"MAY","when":"May 2026","note":"Friends, Westminster and his favourite photo of me.","photos":[{"src":"2026/11-hook-road.jpg","cap":"The Hook Road lot","when":"13 May","pos":"50% 50%"},{"src":"2026/12-westminster.jpg","cap":"Westminster","when":"16 May","pos":"50% 40%","place":"London"},{"src":"2026/13-dead-duck.jpg","cap":"His favourite (dead duck)","when":"22 May","pos":"50% 40%"}],"say":""},{"layout":"duo","bg":"pink","title":"JUNE","when":"June 2026","photos":[{"src":"2026/14-glory.jpg","cap":"In all her glory","when":"7 June","pos":"50% 35%"},{"src":"2026/15-teddy.jpg","cap":"£90 teddy. Worth it.","when":"9 June","pos":"50% 35%"}],"say":""},{"layout":"feature","bg":"lined","title":"GRADUATION","when":"29 July 2026","note":"Joseph Simpson, graduate. So proud of you.","photos":[{"src":"2026/17-graduation.jpg","cap":"Graduation day","when":"29 July","pos":"50% 35%"}],"say":""},{"layout":"duo","bg":"gingham","title":"SUMMER","when":"July & August 2026","photos":[{"src":"2026/16-dad-west-end.jpg","cap":"Dad in the West End","when":"14 July","pos":"50% 35%","place":"London"},{"src":"2026/18-family-dinner.jpg","cap":"Family dinner","when":"11 Aug","pos":"50% 40%"}],"say":""},{"layout":"duo","bg":"map","title":"ITALY","when":"22 August 2026","photos":[{"src":"2026/19-pisa.jpg","cap":"Holding up Pisa","when":"22 Aug","pos":"60% 40%","place":"Pisa"},{"src":"2026/20-van-nap.jpg","cap":"The great van nap","when":"22 Aug","pos":"50% 40%","place":"Italy"}],"say":""},{"layout":"trio","bg":"kraft","title":"SEPTEMBER","when":"September 2026","note":"George, a big day for me, and a Toby Carvery date.","photos":[{"src":"2026/21-george.jpg","cap":"George","when":"2 Sept","pos":"50% 40%"},{"src":"2026/22-bright-network-call.jpg","cap":"Before my Bright Network event","when":"11 Sept","pos":"50% 35%"},{"src":"2026/23-toby-carvery.jpg","cap":"Us at Toby Carvery","when":"27 Sept","pos":"50% 35%"}],"say":""},{"layout":"duo","bg":"dots","title":"AUTUMN","when":"October & November 2026","photos":[{"src":"2026/24-daniel.jpg","cap":"Daniel, looking like Jesus","when":"20 Oct","pos":"50% 30%"},{"src":"2026/25-baisey-mum.jpg","cap":"Baisey & Mum","when":"17 Nov","pos":"35% 60%"}],"say":""},{"layout":"duo","bg":"snow","title":"DECEMBER","when":"December 2026","photos":[{"src":"2026/26-winter-wonderland.jpg","cap":"Winter Wonderland","when":"2 Dec","pos":"50% 55%","place":"London"},{"src":"2026/27-tired.jpg","cap":"Very tired. The last photo of 2026.","when":"12 Dec","pos":"50% 40%"}],"say":""},{"layout":"letter","bg":"words","word":"us","title":"Merry Christmas, JoJo","note":"That's our 2026: every call, every deer, every £90 teddy. I hope the next chapter is filled with even more happiness, and with everyone in this town who loves you.","sign":"M ♥","photos":[],"say":""}]}],"name":"JOSEPH","shelfYears":"2022–2026","curator":"Curated with love, by Malvika","shelfPhoto":"2022/00-march-grandparents.jpg","librarian":["Hello, my dearest.","I'm Malvika, your virtual librarian.","This library is a record of your life from 2022 to 2026, and of all the people in it.","These last few years you have grown so much. Look closely at every page and you'll see it: you are surrounded by people who love you.","Your mum and dad, your brothers, your grandparents, your whole family. I am not the only one who loves you.","So you are never alone, even on the days it feels like you are.","And even if I'm not there someday, you can open this, remember me, and remember all of them.","Now, pick a book from the shelf, and let's take a walk through your memories."],"bannerSub":"Tap to come inside"};</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* confetti */
+const cv=$('conf'),cx=cv.getContext('2d');let parts=[],running=false;
+const CC=['#c42b3b','#f0c75e','#ffffff','#f49ac1','#7fd1ae','#8ecaf5','#b48cf2'];
+function fit(){cv.width=innerWidth;cv.height=innerHeight}fit();addEventListener('resize',fit);
+function burst(n=160,mid){
+  if(still)return;
+  for(let i=0;i<n;i++){const left=i%2===0;parts.push(mid?{x:cv.width/2,y:cv.height*.45,vx:rnd(-9,9),vy:rnd(-14,-4),r:rnd(4,10),c:CC[i%CC.length],a:rnd(0,6),s:rnd(-.2,.2),t:0}:{x:left?0:cv.width,y:cv.height*.8,vx:(left?1:-1)*rnd(4,13),vy:-rnd(10,22),r:rnd(4,10),c:CC[i%CC.length],a:rnd(0,6),s:rnd(-.2,.2),t:0})}
+  if(!running){running=true;requestAnimationFrame(step)}
+}
+function step(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.y<cv.height+30&&p.t<420);
+  for(const p of parts){p.t++;p.vy+=.3;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}
+  if(parts.length)requestAnimationFrame(step);else running=false;
+}
+
+/* art */
+const HEART=`<svg viewBox="0 0 50 46"><path d="M25 44 C3 30 0 14 11 6 C18 1 25 8 25 12 C25 8 32 1 39 6 C50 14 47 30 25 44Z" fill="#e0384d" stroke="#fff" stroke-width="3"/></svg>`;
+const STAR=`<svg viewBox="0 0 50 50"><path d="M25 3 L31 18 L47 19 L34 29 L39 46 L25 36 L11 46 L16 29 L3 19 L19 18Z" fill="#f2c94c" stroke="#fff" stroke-width="3"/></svg>`;
+const FLAKE=`<svg viewBox="0 0 50 50"><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M25 4V46M7 14L43 36M43 14L7 36"/></g><circle cx="25" cy="25" r="5" fill="#8ecaf5"/></svg>`;
+const HOLLY=`<svg viewBox="0 0 70 50"><path d="M8 30 Q2 14 18 10 Q20 20 30 24 Q22 34 8 30Z" fill="#2f7a4f"/><path d="M62 30 Q68 14 52 10 Q50 20 40 24 Q48 34 62 30Z" fill="#2f7a4f"/><circle cx="31" cy="30" r="6" fill="#d62f3f"/><circle cx="40" cy="30" r="6" fill="#d62f3f"/><circle cx="35.5" cy="38" r="6" fill="#d62f3f"/></svg>`;
+const LOVED=`<svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="6" fill="#fff" stroke="#b0233a" stroke-width="3" stroke-dasharray="6 4"/><path d="M60 70 C30 52 28 30 42 24 C52 20 60 28 60 32 C60 28 68 20 78 24 C92 30 90 52 60 70Z" fill="#e0384d"/><text x="60" y="50" text-anchor="middle" font-family="Anton,sans-serif" font-size="15" fill="#fff">YOU ARE</text><text x="60" y="84" text-anchor="middle" font-family="Anton,sans-serif" font-size="13" fill="#b0233a">LOVED</text></svg>`;
+const FLOWER=`<svg viewBox="0 0 60 90"><path d="M30 40 Q28 70 34 88" stroke="#5c8a4f" stroke-width="3" fill="none"/><path d="M31 62 q-14 -4 -18 -14 q12 0 18 10" fill="#5c8a4f"/>${[0,72,144,216,288].map(a=>`<ellipse cx="30" cy="22" rx="8" ry="14" fill="#f3a5b8" transform="rotate(${a} 30 34)"/>`).join('')}<circle cx="30" cy="34" r="6" fill="#f0c75e"/></svg>`;
+const CAM=`<svg class="cam" viewBox="0 0 24 24" fill="#6b5f80"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>`;
+const PIN=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5z"/></svg>`;
+const GR=[['#f6d3dc','#dfe6f7'],['#fde4c8','#f6cfd8'],['#d8ecdf','#dbe3f6'],['#efe0f7','#fbe1cf'],['#dbeef6','#f5dbe5']];
+const RN=[['#111','#fff','Anton'],['#fff','#c42b3b','Shrikhand'],['#f0c75e','#111','DM Serif Display'],['#fff','#111','Special Elite'],['#c42b3b','#fff','Anton'],['#f8d2db','#8e1828','Pacifico']];
+
+const COLS=[['#475a46','#e9dcb8'],['#36445a','#e9dcb8'],['#6f3e43','#efdcc0'],['#dcd1b9','#4f3f2e'],['#5c4a3a','#e9dcb8'],['#2f4a52','#e9dcb8'],['#6b5a2e','#f1e3c0']];
+function cover(b,i){const c=COLS[i%COLS.length];const sub=(b.cover&&b.cover.sub)||'';
+  return `<div class="cv" style="--c:${c[0]};--t:${c[1]}"><div class="fr"></div><div class="ln"></div><div class="nm">${esc(D.name||'JOSEPH')}</div><div class="y">${esc(b.year)}</div><div class="dia"></div><div class="vol">VOL. ${i+1}</div>${sub?`<div class="sb">${esc(sub)}</div>`:''}<div class="ln"></div></div>`}
+
+function ph(p,k,bi,pi,ii,extra=''){
+  const g=GR[(k+ii)%GR.length];const vid=p&&p.type==='video';
+  const pos=p&&p.pos?` style="object-position:${esc(p.pos)}"`:'';
+  const m=p&&p.src?(vid?`<video src="${esc(p.src)}" ${p.poster?`poster="${esc(p.poster)}"`:''} preload="metadata" muted playsinline></video>`:`<img src="${esc(p.src)}"${pos} alt="${esc(p.cap||'Memory')}" loading="lazy">`):CAM;
+  return `<div class="ph" style="--g1:${g[0]};--g2:${g[1]}" ${extra}>${m}</div>${p&&p.when?`<span class="dt">${esc(p.when)}</span>`:''}`;
+}
+const pick=(bi,pi,ii)=>`data-b="${bi}" data-p="${pi}" data-i="${ii}"`;
+function stamp(p,style){style='';
+  const where=[p.place,p.when].filter(Boolean).join(' · ');
+  return `<div class="stamp${where?'':' blank'}" style="${style}">${PIN}<span>${where?esc(where):'where & when?'}</span></div>`;
+}
+function hd(t){return `<div class="hd">${[...(t||'')].map(ch=>ch===' '?'<span class="sp"></span>':`<span style="transform:rotate(${rnd(-6,6).toFixed(1)}deg)">${esc(ch)}</span>`).join('')}</div>`}
+
+function pageHTML(p,bi,pi){
+  const P=p.photos||[];const dark=['tartan','film','night'].includes(p.bg);let body='';
+  const sk=(svg,css)=>`<div class="stk" style="${css}">${svg}</div>`;
+  if(p.layout==='polaroids'){
+    const L=[[3,4,-6,48],[49,8,5,47],[25,40,-2,46]];
+    body=hd(p.title)+stamp(p)+`<div style="flex:1;position:relative">`+P.slice(0,3).map((x,i)=>{const[l,t,r,w]=L[i];return `<button class="pol" ${pick(bi,pi,i)} style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)" aria-label="Open ${esc(x.cap||'memory')}"><div class="tape t${i%3}"></div>${ph(x,i,bi,pi,bi)}<b>${esc(x.cap)}</b></button>`}).join('')+`</div>`+(p.note?`<div class="note">${esc(p.note)}</div>`:'')
+      +sk(HEART,'width:13%;right:5%;bottom:17%;transform:rotate(12deg)')+sk(STAR,'width:10%;left:5%;top:40%;transform:rotate(-10deg)');
+  }
+  if(p.layout==='strip'){
+    body=hd(p.title)+stamp(p)+`<button class="strip" ${pick(bi,pi,0)} style="left:9%;top:14%;width:28%;bottom:8%;transform:rotate(-3deg)" aria-label="Open photobooth strip">${P.slice(0,4).map((x,i)=>ph(x,i,bi,pi,bi)).join('')}</button>`
+      +`<div class="torn" style="position:absolute;left:44%;right:6%;top:14%;height:44%;background:repeating-linear-gradient(90deg,#c42b3b 0 10px,#fff 10px 20px);z-index:1;transform:rotate(2deg)"></div>`
+      +(P[4]?`<button class="pol" ${pick(bi,pi,4)} style="left:48%;top:19%;width:44%;transform:rotate(4deg)" aria-label="Open ${esc(P[4].cap||'memory')}"><div class="tape t2"></div>${ph(P[4],2,bi,pi,bi)}<b>${esc(P[4].cap)}</b></button>`:'')
+      +(p.note?`<div class="note" style="position:absolute;left:44%;right:5%;top:63%;transform:rotate(-3deg)">${esc(p.note)}</div>`:'')
+      +sk(LOVED,'width:30%;right:8%;bottom:5%;transform:rotate(-8deg)');
+  }
+  if(p.layout==='grid'){
+    body=`<div class="big">${esc(p.title)}</div><div class="grid">${P.slice(0,4).map((x,i)=>`<button class="ph-b" ${pick(bi,pi,i)} style="border:0;padding:0;background:none;cursor:pointer;transform:rotate(${rnd(-2,2).toFixed(1)}deg)" aria-label="Open memory">${ph(x,i,bi,pi,bi)}</button>`).join('')}</div><div class="big">${esc(p.bottom||'')}</div>`
+      +sk(HEART,'width:16%;left:42%;top:44%;transform:rotate(-8deg)');
+  }
+  if(p.layout==='letter'){
+    const wd=p.bg==='words'?`<div class="words">${Array.from({length:120},()=>`<span>${esc(p.word||'love')}</span>`).join(' ')}</div>`:'';
+    body=wd+`<div class="letter"><h3>${esc(p.title)}</h3><p>${esc(p.note)}</p><div class="sg">${esc(p.sign||'')}</div></div>`
+      +(P[0]?`<button class="pol" ${pick(bi,pi,0)} style="left:6%;bottom:4%;width:40%;transform:rotate(-6deg);z-index:4" aria-label="Open ${esc(P[0].cap||'memory')}"><div class="tape t1"></div>${ph(P[0],3,bi,pi,bi)}<b>${esc(P[0].cap)}</b></button>`:'')
+      +sk(FLOWER,'width:16%;right:8%;bottom:3%')+sk(HEART,'width:11%;right:12%;top:5%;transform:rotate(14deg)');
+  }
+  if(p.layout==='feature'){
+    const x=P[0]||{};const land=/portsmouth|landscape/i.test(x.src||'')||x.land;
+    body=hd(p.title)+stamp(p)+`<button class="feat${land?' land':''}" ${pick(bi,pi,0)} style="${land?'top:24%':''}" aria-label="Open ${esc(x.cap||'memory')}"><div class="tape t1"></div>${ph(x,1,bi,pi,bi)}<b>${esc(x.cap)}</b></button>`
+      +(p.note?`<div class="note" style="position:absolute;left:14%;right:14%;bottom:${land?'12':'4'}%;transform:rotate(2deg)">${esc(p.note)}</div>`:'')
+      +sk(FLOWER,'width:14%;left:3%;bottom:4%')+sk(HEART,'width:12%;right:6%;bottom:16%;transform:rotate(14deg)');
+  }
+  if(p.layout==='trio'){
+    const L=[[5,17,-4,54],[44,34,5,52],[7,58,-2,48]];
+    body=hd(p.title)+stamp(p)+P.slice(0,3).map((x,i)=>{const[l,t,r,w]=L[i];return `<button class="pol" ${pick(bi,pi,i)} style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)" aria-label="Open ${esc(x.cap||'memory')}"><div class="tape t${i%3}"></div>${ph(x,i,bi,pi,bi)}<b>${esc(x.cap)}</b></button>`}).join('')
+      +(p.note?`<div class="note" style="position:absolute;right:4%;bottom:5%;width:36%;transform:rotate(4deg)">${esc(p.note)}</div>`:'')
+      +sk(STAR,'width:10%;right:10%;top:22%');
+  }
+  if(p.layout==='duo'){
+    body=hd(p.title)+stamp(p)+`<button class="pol" ${pick(bi,pi,0)} style="left:6%;top:17%;width:50%;transform:rotate(-4deg)" aria-label="Open ${esc((P[0]||{}).cap||'memory')}"><div class="tape t2"></div>${ph(P[0],0,bi,pi,bi)}<b>${esc((P[0]||{}).cap)}</b></button>`
+      +(P[1]?`<button class="pol" ${pick(bi,pi,1)} style="right:5%;top:50%;width:54%;transform:rotate(4deg)" aria-label="Open ${esc(P[1].cap||'memory')}"><div class="tape t1"></div>${ph(P[1],2,bi,pi,bi)}<b>${esc(P[1].cap)}</b></button>`:'')
+      +sk(STAR,'width:12%;left:10%;bottom:10%;transform:rotate(-10deg)')+sk(HEART,'width:12%;right:30%;top:36%;transform:rotate(10deg)');
+  }
+  if(p.layout==='phone'){
+    const x=P[0]||{};
+    body=hd(p.title)+stamp(p)+`<button class="phone" ${pick(bi,pi,0)} aria-label="Open ${esc(x.cap||'note')}">${ph(x,0,bi,pi,bi)}</button>`
+      +(p.note?`<div class="note" style="position:absolute;left:18%;right:18%;bottom:4%;transform:rotate(2deg);text-align:center">${esc(p.note)}</div>`:'')
+      +sk(STAR,'width:10%;left:8%;top:30%')+sk(STAR,'width:7%;right:10%;top:50%;transform:rotate(20deg)');
+  }
+  if(p.layout==='film'){
+    body=`<div class="perf" style="top:2%"></div><div class="perf" style="bottom:2%"></div><div class="big" style="margin-top:6%">${esc(p.title)}</div><div class="vids">${P.slice(0,2).map((x,i)=>`<button class="vid" ${pick(bi,pi,i)} style="transform:rotate(${i?2:-2}deg);position:relative" aria-label="Play ${esc(x.cap||'film')}">${ph(x,i+2,bi,pi,bi)}<div class="play"><span></span></div><div class="vcap">${esc(x.cap)}</div></button>`).join('')}</div>`;
+  }
+  let route=p.bg==='map'?`<svg class="route" viewBox="0 0 100 140" preserveAspectRatio="none"><path d="M8 30 C30 20 40 60 60 45 S90 70 70 100 S30 120 20 132" fill="none" stroke="#c42b3b" stroke-width=".6" stroke-dasharray="2 2" opacity=".6"/></svg>`:'';
+  const extra=p.bg==='snow'?`<div class="stk" style="width:12%;left:6%;bottom:22%">${FLAKE}</div><div class="stk" style="width:16%;right:4%;top:4%">${HOLLY}</div>`:'';
+  return `${route}<div class="in">${body}</div>${extra}`;
+}
+
+let D,cb=0,cur=0,pages=[];
+/* shelf */
+function buildShelf(){
+  const tr=$('track');
+  tr.innerHTML=D.books.map((b,i)=>{const c=COLS[i%COLS.length];return `<button class="sp" data-i="${i}" style="--c:${c[0]};--t:${c[1]}" aria-label="Open ${esc(b.year)}, volume ${i+1}"><span class="ln"></span><span class="nm">${esc(D.name||'JOSEPH')}</span><span class="y">${esc(b.year)}</span><span class="dia"></span><span class="vol">VOL.${i+1}</span><span class="ln"></span></button>`}).join('')+`<span class="lean" aria-hidden="true"></span>`;
+  const fp=D.shelfPhoto?`<div class="deco frame"><img src="${esc(D.shelfPhoto)}" alt=""></div>`:'';
+  $('decor').innerHTML=`<svg class="deco" style="height:calc(var(--sh)*.5)" viewBox="0 0 80 110" aria-hidden="true"><path d="M40 70 C20 50 10 30 18 10 C30 25 36 45 40 70Z" fill="#5f8a55"/><path d="M40 70 C55 45 66 32 72 14 C58 22 46 40 40 70Z" fill="#4c7745"/><path d="M40 72 C32 40 38 20 44 4 C50 26 48 50 40 72Z" fill="#6f9c62"/><path d="M18 70 H62 L56 108 H24Z" fill="#b5653f"/><rect x="15" y="66" width="50" height="9" rx="2" fill="#c97a50"/></svg>`
+    +fp
+    +`<svg class="deco" style="height:calc(var(--sh)*.36)" viewBox="0 0 90 70" aria-hidden="true"><rect x="5" y="48" width="80" height="14" rx="2" fill="#36445a"/><rect x="10" y="34" width="70" height="14" rx="2" fill="#6f3e43"/><rect x="2" y="20" width="76" height="14" rx="2" fill="#475a46"/><g stroke="#b9a273" stroke-width="1.5"><path d="M8 20v14M72 20v14M16 34v14M74 34v14M11 48v14M79 48v14"/></g></svg>`
+    +`<svg class="deco" style="height:calc(var(--sh)*.42)" viewBox="0 0 40 90" aria-hidden="true"><ellipse cx="20" cy="14" rx="6" ry="12" fill="#ffd27a" opacity=".9"><animate attributeName="ry" values="12;10;12" dur="1.5s" repeatCount="indefinite"/></ellipse><rect x="19" y="22" width="2" height="8" fill="#333"/><rect x="8" y="30" width="24" height="56" rx="3" fill="#f3ead6"/><rect x="4" y="84" width="32" height="6" rx="2" fill="#b9a273"/></svg>`;
+  tr.addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b)return;b.classList.add('pull');swoosh();setTimeout(()=>{b.classList.remove('pull');openBook(+b.dataset.i)},450)});
+}
+
+/* reader */
+function openBook(i){
+  cb=i;const b=D.books[i];$('rYear').textContent=b.year;
+  const bk=$('book');
+  bk.innerHTML=`<div class="stack"></div><section class="pg" style="--s:inherit" role="button" tabindex="0" aria-label="Open the ${esc(b.year)} book">${cover(b,i)}</section>`+b.pages.map((p,pi)=>`<section class="pg b-${esc(p.bg)}${['tartan','film','night'].includes(p.bg)?' dk':''}">${pageHTML(p,i,pi)}<span class="pn">${esc(b.year)} · ${pi+1}</span></section>`).join('')
+    +`<section class="pg b-paper"><div class="in" style="justify-content:center;align-items:center;text-align:center;gap:12px"><div class="big">THE END</div><div class="note">Until next year's book ♥</div><button class="nextbk" style="border:0;background:#c42b3b;color:#fff;border-radius:999px;padding:12px 18px;font-weight:900;min-height:44px">${i<D.books.length-1?'Open '+esc(D.books[i+1].year)+' ›':'Back to the shelf'}</button></div></section>`;
+  pages=[...bk.querySelectorAll('.pg')];
+  pages.forEach((pg,k)=>pg.style.zIndex=pages.length-k);
+  $('shelf').classList.add('off');$('reader').classList.remove('off');
+  show(0,true);narrateT(`This is ${b.year}. Tap the cover to open it.`);
+  setTimeout(()=>{if(cur===0)show(1)},900);
+}
+function show(n,quiet){
+  cur=Math.max(0,Math.min(n,pages.length-1));
+  pages.forEach((pg,k)=>{pg.classList.toggle('gone',k<cur);pg.classList.toggle('under',k>cur)});
+  $('prev').disabled=cur===0;$('next').disabled=cur===pages.length-1;
+  if(quiet)return;
+  swoosh();
+  const b=D.books[cb];
+  if(cur===0)narrateT(`This is ${b.year}. Tap the cover to open it.`);
+  else if(cur===pages.length-1){narrateT(`That's the end of ${b.year}.`)}
+  else narrateT(b.pages[cur-1].say||'');
+}
+function back(){stopAudio();$('reader').classList.add('off');$('shelf').classList.remove('off')}
+$('back').addEventListener('click',back);
+$('next').addEventListener('click',()=>show(cur+1));
+$('prev').addEventListener('click',()=>show(cur-1));
+$('book').addEventListener('click',e=>{
+  if(e.target.closest('.nextbk')){cb<D.books.length-1?openBook(cb+1):back();return}
+  if(cur===0&&e.target.closest('.pg')){show(1);return}
+  const t=e.target.closest('[data-b]');
+  if(t){const p=D.books[t.dataset.b].pages[t.dataset.p];const x=p.photos[t.dataset.i];if(x&&x.src)openLb(x,p)}
+});
+document.addEventListener('keydown',e=>{
+  if($('lb').classList.contains('on')){if(e.key==='Escape')closeLb();return}
+  if($('reader').classList.contains('off'))return;
+  if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);if(e.key==='Escape')back();
+});
+let sx=null,sy=0;
+$('reader').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('reader').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(cur+(dx<0?1:-1))});
+
+/* narration */
+let voiceOn=true,typer,aud=null;
+function narrateT(t){return;
+  clearInterval(typer);const el=$('say');el.textContent='';let i=0;$('bubble').classList.add('talking');
+  typer=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(typer);if(!voiceOn)$('bubble').classList.remove('talking')}},still?0:26);
+  stopAudio();
+  if(voiceOn){const p=cur>0&&D.books[cb].pages[cur-1];if(p&&p.audio){aud=new Audio(p.audio);aud.onended=()=>$('bubble').classList.remove('talking');aud.play().catch(()=>{})}else speak(t)}
+}
+function stopAudio(){try{aud&&aud.pause();speechSynthesis.cancel()}catch(e){}}
+const FEM=/female|woman|serena|kate|martha|libby|sonia|hazel|susan|mia|fiona|moira|tessa|karen|samantha|victoria|allison|ava|zira|aria|jenny|emma|amy|stephanie|catherine|natasha|google uk english female/i;
+const MALE=/\bmale\b|daniel|arthur|george|ryan|oliver|thomas|guy|david|mark|fred|alex|rishi|aaron|gordon|lee/i;
+let VO=null;function pickVoice(){try{const vs=speechSynthesis.getVoices();const en=vs.filter(v=>/^en/i.test(v.lang));
+  VO=en.find(v=>/en-GB/i.test(v.lang)&&FEM.test(v.name)&&!MALE.test(v.name))||en.find(v=>FEM.test(v.name)&&!MALE.test(v.name))||en.find(v=>/en-IN/i.test(v.lang)&&!MALE.test(v.name))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(t){try{if(!VO)pickVoice();const u=new SpeechSynthesisUtterance(t);if(VO){u.voice=VO;u.lang=VO.lang}u.rate=.92;u.pitch=1.15;u.onend=()=>{$('bubble').classList.remove('talking');$('mv').classList.remove('talk')};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+$('voice').addEventListener('click',()=>{voiceOn=!voiceOn;[$('mvVoice'),$('voice')].forEach(b=>{b.setAttribute('aria-pressed',voiceOn);b.textContent=voiceOn?'Voice on':'Voice off'});if(voiceOn)narrateT($('say').textContent||'');else{stopAudio();$('bubble').classList.remove('talking')}});
+
+/* lightbox */
+function openLb(x,p){
+  const where=[x.place||p.place,x.when||p.when].filter(Boolean).join(' · ');
+  $('lbf').innerHTML=(x.type==='video'?`<video src="${esc(x.src)}" controls autoplay playsinline></video>`:`<img src="${esc(x.src)}" alt="${esc(x.cap||'Memory')}">`)+`<figcaption>${esc(x.cap)}${where?`<div class="where">${esc(where)}</div>`:''}</figcaption>`;
+  $('lb').classList.add('on');$('lbx').focus();
+}
+function closeLb(){$('lb').classList.remove('on');$('lbf').innerHTML=''}
+$('lbx').addEventListener('click',closeLb);
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))closeLb()});
+
+
+/* soothing original lullaby: soft pad + slow music-box arpeggio with echo */
+const hz=n=>{const m={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[n[0]]+(n[1]==='#'?1:0)+12*(+n.slice(-1)+1);return 440*2**((m-69)/12)};
+const CH=[['F3','A3','C4','E4'],['E3','G3','B3','D4'],['D3','F3','A3','C4'],['C3','E3','G3','B3']];
+const ARP=[[0,2,3,1,2,3,0,2],[0,1,3,2,1,3,0,2],[0,2,3,1,3,2,1,2],[0,1,2,3,2,1,0,1]];
+let AC=null,master=null,dly=null,musicOn=false,timer=null,own=null;
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();mkMaster()}if(AC.state==='suspended')AC.resume();return AC}
+function mkMaster(){master=AC.createGain();master.gain.value=.5;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;master.connect(lp);lp.connect(AC.destination);
+  dly=AC.createDelay(2);dly.delayTime.value=.48;const fb=AC.createGain();fb.gain.value=.38;const wet=AC.createGain();wet.gain.value=.35;dly.connect(fb);fb.connect(dly);dly.connect(wet);wet.connect(lp)}
+function pad(notes,t,d){notes.forEach(n=>{const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='triangle';o.frequency.value=hz(n);o.detune.value=(Math.random()-.5)*8;f.type='lowpass';f.frequency.value=700;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+1.6);g.gain.setValueAtTime(.035,t+d-1);g.gain.linearRampToValueAtTime(0,t+d+.8);o.connect(f).connect(g).connect(master);o.start(t);o.stop(t+d+1)})}
+function bell(f,t){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain();o.type='sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*3;g2.gain.value=.08;
+  o2.connect(g2).connect(g);o.connect(g);g.connect(master);g.connect(dly);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+2.6);o.start(t);o2.start(t);o.stop(t+2.7);o2.stop(t+2.7)}
+function playLoop(){const st=.62,cd=st*8;let t=ac().currentTime+.15;
+  CH.forEach((c,ci)=>{pad(c,t,cd);ARP[ci].forEach((k,ai)=>bell(hz(c[k])*4,t+ai*st+(ai%2?.04:0)));t+=cd});
+  timer=setTimeout(()=>{if(musicOn)playLoop()},cd*4*1000-300)}
+function setMusic(on){musicOn=on;$('mus').setAttribute('aria-pressed',on);clearTimeout(timer);
+  if(D&&D.music){own=own||new Audio(D.music);own.loop=true;if(on)own.play().catch(()=>{});else own.pause();return}
+  if(on){ac();playLoop()}else if(master){const old=master;old.gain.setTargetAtTime(0,AC.currentTime,.3);setTimeout(()=>old.disconnect(),1500);mkMaster()}}
+$('mus').addEventListener('click',()=>setMusic(!musicOn));
+function swoosh(){try{ac();const n=AC.sampleRate*.35,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n)**2;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();f.type='bandpass';f.frequency.value=1800;f.Q.value=.7;g.gain.value=.35;s.buffer=b;s.connect(f).connect(g).connect(AC.destination);s.start()}catch(e){}}
+
+
+/* Malvika avatar */
+function malvika(mini){return `<svg viewBox="${mini?'48 18 104 104':'0 0 200 250'}" aria-hidden="true">
+<path d="M52 95 C40 60 60 22 100 20 C142 20 162 60 150 100 C156 140 150 170 140 190 L60 190 C48 165 44 130 52 95Z" fill="#1d1412"/>
+<path d="M30 250 C32 205 58 182 100 182 C142 182 168 205 170 250Z" fill="#17171c"/>
+<path d="M86 166 H114 V188 C108 196 92 196 86 188Z" fill="#a8704c"/>
+<path d="M84 186 C90 196 110 196 116 186" fill="none" stroke="#2a2a33" stroke-width="3"/>
+<g transform="translate(96 230)"><text text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="11" letter-spacing="1.2" fill="#e8dcff">BLCKORCHID</text>
+<g transform="translate(-44 -4) scale(.6)"><path d="M-4 -22 C-14 -30 -16 -18 -6 -15 C-16 -12 -10 -2 -2 -10 C0 -2 8 -4 4 -12 C14 -10 14 -22 4 -18 C10 -28 0 -30 -2 -22Z" fill="#b48cf2"/><circle cx="0" cy="-15" r="2.4" fill="#f0c75e"/></g></g>
+<ellipse cx="100" cy="112" rx="40" ry="48" fill="#b97a56"/>
+<ellipse cx="61" cy="116" rx="7" ry="10" fill="#a8704c"/><ellipse cx="139" cy="116" rx="7" ry="10" fill="#a8704c"/>
+<path d="M58 112 C56 70 76 52 102 52 C128 52 146 72 142 112 C136 92 126 78 112 72 C100 86 80 92 62 96 Z" fill="#1d1412"/>
+<path d="M62 100 C70 80 90 66 112 70" fill="none" stroke="#3a2620" stroke-width="2" opacity=".6"/>
+<g class="eye"><ellipse cx="84" cy="116" rx="4.5" ry="5.5" fill="#2a1a14"/><circle cx="85.5" cy="114" r="1.4" fill="#fff"/></g>
+<g class="eye"><ellipse cx="116" cy="116" rx="4.5" ry="5.5" fill="#2a1a14"/><circle cx="117.5" cy="114" r="1.4" fill="#fff"/></g>
+<path d="M76 102 Q84 98 92 102 M108 102 Q116 98 124 102" stroke="#1d1412" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<g fill="none" stroke="#2b2b2b" stroke-width="2.6"><circle cx="84" cy="116" r="13"/><circle cx="116" cy="116" r="13"/><path d="M97 114 Q100 111 103 114 M71 113 L62 109 M129 113 L138 109"/></g>
+<ellipse cx="74" cy="134" rx="7" ry="4" fill="#e07a7a" opacity=".4"/><ellipse cx="126" cy="134" rx="7" ry="4" fill="#e07a7a" opacity=".4"/>
+<path d="M98 122 Q100 130 103 128" stroke="#8e5638" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path class="ms" d="M88 140 Q100 150 112 140" stroke="#7a2f3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse class="mo" cx="100" cy="143" rx="8" ry="6" fill="#7a2f3a"/>
+<circle cx="61" cy="128" r="2.2" fill="#f0c75e"/><circle cx="139" cy="128" r="2.2" fill="#f0c75e"/>
+${mini?'':`<g transform="translate(138 196) rotate(-8) scale(.8)"><rect width="46" height="34" rx="3" fill="#6f3e43"/><rect x="5" y="5" width="36" height="24" fill="none" stroke="#b9a273" stroke-width="1.5"/><rect x="-6" y="20" width="16" height="12" rx="6" fill="#b97a56"/></g>`}
+</svg>`}
+$('mv').innerHTML=malvika();$('mini').innerHTML=malvika(true);
+
+/* Malvika intro */
+let LINES=[],li=0,ltyper;
+function showLine(){
+  const t=LINES[li]||'';const el=$('mvTxt');clearInterval(ltyper);el.textContent='';let k=0;$('mv').classList.add('talk');
+  ltyper=setInterval(()=>{el.textContent=t.slice(0,++k);if(k>=t.length){clearInterval(ltyper);if(!voiceOn)$('mv').classList.remove('talk')}},still?0:32);
+  $('pdots').innerHTML=LINES.map((_,i)=>`<i class="${i===li?'on':''}"></i>`).join('');
+  $('mvNext').textContent=li===LINES.length-1?'Let\'s go ›':'Next ›';
+  stopAudio();if(voiceOn){const a=(D.librarianAudio||[])[li];if(a){aud=new Audio(a);aud.onended=()=>$('mv').classList.remove('talk');aud.play().catch(()=>{})}else{speak(t);setTimeout(()=>$('mv').classList.remove('talk'),t.length*65)}}
+}
+function startIntro(){LINES=D.librarian||[];li=(location.hash==='#town'&&LINES.length>3)?2:0;['shelf','reader'].forEach(v=>$(v).classList.add('off'));$('intro').classList.remove('off');showLine()}
+function endIntro(){clearInterval(ltyper);stopAudio();$('mv').classList.remove('talk');$('intro').classList.add('off');$('shelf').classList.remove('off')}
+$('mvNext').addEventListener('click',()=>{if(li<LINES.length-1){li++;showLine()}else endIntro()});
+$('mvSkip').addEventListener('click',endIntro);
+$('mvVoice').addEventListener('click',()=>{voiceOn=!voiceOn;[$('mvVoice'),$('voice')].forEach(b=>{b.setAttribute('aria-pressed',voiceOn);b.textContent=voiceOn?'Voice on':'Voice off'});if(voiceOn)showLine();else stopAudio()});
+$('again').addEventListener('click',startIntro);
+
+/* intro */
+function begin(){const b=$('banner');if(b.classList.contains('hide'))return;b.classList.add('hide');startIntro();try{setMusic(true)}catch(e){}}
+$('banner').addEventListener('click',begin);
+$('banner').addEventListener('keydown',e=>{if(e.key==='Enter')begin()});
+
+
+try{const T=JSON.parse(localStorage.getItem('jojoTown')||'{}');if(T.lib)window.__lib=T.lib}catch(e){}
+$('banner').classList.add('hide');$('again').classList.add('hidden');
+$('toTown').addEventListener('click',()=>{location.href='library.html#back'});
+(location.protocol==='file:'&&window.__MEDIA?Promise.resolve(window.__MEDIA):fetch('media.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{if(window.__MEDIA)return window.__MEDIA;throw 0})).then(d=>{D=d;if(d.banner)$('bannerTxt').textContent=d.banner;if(d.bannerSub)$('bannerSub').textContent=d.bannerSub;if(d.shelfTitle)$('shT').textContent=window.__lib||d.shelfTitle;if(d.shelfSub)$('shS').textContent=d.shelfSub;if(d.shelfYears)$('shY').textContent=d.shelfYears;if(d.curator)$('cur').textContent=d.curator;document.title=d.title||document.title;buildShelf();$('shelf').classList.remove('off')}).catch(()=>{$('shS').textContent='The books could not load. Please refresh.'});
+}
+</script>
+<script src="voice.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

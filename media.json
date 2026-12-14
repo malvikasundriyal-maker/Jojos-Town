@@ -1,0 +1,1196 @@
+{
+ "title": "The Joseph Archives",
+ "banner": "Hello, my dearest",
+ "shelfTitle": "The Joseph Archives",
+ "shelfSub": "Five years. Countless memories. A life still being written.",
+ "books": [
+  {
+   "year": "2022",
+   "cover": {
+    "style": "heart",
+    "top": "the journey",
+    "big": "2022",
+    "sub": "March to November"
+   },
+   "pages": [
+    {
+     "layout": "feature",
+     "bg": "map",
+     "title": "MARCH",
+     "when": "20 March 2022",
+     "note": "Where our 2022 journey begins: big smiles with Grandma and Grandad.",
+     "photos": [
+      {
+       "src": "2022/00-march-grandparents.jpg",
+       "cap": "With Dad's parents",
+       "when": "20 Mar",
+       "pos": "50% 40%"
+      }
+     ],
+     "say": "Our journey through 2022 begins on the twentieth of March, with Joseph and his dad's parents, all smiles."
+    },
+    {
+     "layout": "polaroids",
+     "bg": "map",
+     "title": "AUGUST",
+     "when": "August 2022",
+     "note": "A flight with Mum, a new friend and a blast from the past.",
+     "photos": [
+      {
+       "src": "2022/01-mum-plane.jpg",
+       "cap": "Flying with Mum",
+       "when": "7 Aug",
+       "place": "Up in the air",
+       "pos": "50% 35%"
+      },
+      {
+       "src": "2022/02-horse.jpg",
+       "cap": "Making a friend",
+       "when": "24 Aug",
+       "pos": "40% 50%"
+      },
+      {
+       "src": "2022/03-baby.jpg",
+       "cap": "Little Joseph",
+       "when": "26 Aug",
+       "pos": "50% 40%"
+      }
+     ],
+     "say": "Then came August. On the seventh, Joseph and his mum took off on a flight together. On the twenty fourth he made friends with a horse. And on the twenty sixth, this little throwback turned up: baby Joseph!"
+    },
+    {
+     "layout": "feature",
+     "bg": "pink",
+     "title": "SEPTEMBER",
+     "when": "8 Sept 2022",
+     "note": "Sunshine, garden chairs and Grandma.",
+     "photos": [
+      {
+       "src": "2022/04-grandma-lawn.jpg",
+       "cap": "Garden days with Grandma",
+       "when": "8 Sept"
+      }
+     ],
+     "say": "In September, an old treasure: Grandma and little Joseph, sitting on the lawn in the sunshine."
+    },
+    {
+     "layout": "trio",
+     "bg": "kraft",
+     "title": "OCTOBER",
+     "when": "October 2022",
+     "note": "Family lunches and coffee runs.",
+     "photos": [
+      {
+       "src": "2022/05-brothers-table.jpg",
+       "cap": "Joseph, George & Eddie",
+       "when": "20 Oct"
+      },
+      {
+       "src": "2022/06-dad-eddie.jpg",
+       "cap": "With Dad & Eddie",
+       "when": "20 Oct",
+       "pos": "50% 30%"
+      },
+      {
+       "src": "2022/07-coffee.jpg",
+       "cap": "Coffee with Granny & Grandad",
+       "when": "22 Oct",
+       "pos": "50% 30%"
+      }
+     ],
+     "say": "October was all about family. On the twentieth, lunch with George and Eddie, and a photo with Dad and Eddie. Two days later, coffee with Granny and Grandad."
+    },
+    {
+     "layout": "duo",
+     "bg": "tartan",
+     "title": "NOVEMBER",
+     "when": "14 Nov 2022",
+     "place": "London",
+     "photos": [
+      {
+       "src": "2022/08-medals.jpg",
+       "cap": "Grandad in his navy jacket",
+       "when": "14 Nov",
+       "pos": "50% 25%"
+      },
+      {
+       "src": "2022/09-trafalgar.jpg",
+       "cap": "The three brothers",
+       "when": "14 Nov",
+       "place": "Trafalgar Square"
+      }
+     ],
+     "say": "The fourteenth of November. Grandad wore his navy jacket and medals, standing proud with Grandma. And the three brothers sat together at Trafalgar Square."
+    },
+    {
+     "layout": "feature",
+     "bg": "film",
+     "title": "POMPEY",
+     "place": "Fratton Park, Portsmouth",
+     "note": "Match night!",
+     "photos": [
+      {
+       "src": "2022/10-portsmouth.jpg",
+       "cap": "We are Portsmouth",
+       "place": "Fratton Park"
+      }
+     ],
+     "say": "And one more stop on the journey: match night at Fratton Park in Portsmouth."
+    }
+   ]
+  },
+  {
+   "year": "2023",
+   "cover": {
+    "sub": "The year in Spain"
+   },
+   "pages": [
+    {
+     "layout": "feature",
+     "bg": "snow",
+     "title": "JANUARY",
+     "when": "1 Jan 2023",
+     "note": "New Year's Day, the whole family together.",
+     "photos": [
+      {
+       "src": "2023/01-family.jpg",
+       "cap": "All of us",
+       "when": "1 Jan",
+       "land": true
+      }
+     ],
+     "say": "2023 begins on New Year's Day, with the whole family squeezed into one photo."
+    },
+    {
+     "layout": "duo",
+     "bg": "lined",
+     "title": "MOMENTS",
+     "when": "January 2023",
+     "photos": [
+      {
+       "src": "2023/02-baisey.jpg",
+       "cap": "Baisey",
+       "when": "6 Jan",
+       "pos": "35% 50%"
+      },
+      {
+       "src": "2023/03-quote.jpg",
+       "cap": "Words that stayed with him",
+       "pos": "50% 40%"
+      }
+     ],
+     "say": "On the sixth of January, Baisey the cat, posing as always. And a little quote that really stayed with Joseph."
+    },
+    {
+     "layout": "trio",
+     "bg": "tiles",
+     "title": "FEBRUARY",
+     "when": "February 2023",
+     "place": "Madrid",
+     "note": "¡Hola, España!",
+     "photos": [
+      {
+       "src": "2023/04-parents-feb.jpg",
+       "cap": "Mum & Dad",
+       "when": "6 Feb"
+      },
+      {
+       "src": "2023/05-plaza-armeria.jpg",
+       "cap": "Plaza de la Armería",
+       "when": "9 Feb",
+       "place": "Madrid"
+      },
+      {
+       "src": "2023/06-madrid.jpg",
+       "cap": "Madrid at sunset",
+       "when": "9 Feb",
+       "place": "Madrid",
+       "pos": "50% 45%"
+      }
+     ],
+     "say": "February. A night out for Mum and Dad on the sixth, and then, on the ninth, Madrid! The Plaza de la Armería and a golden Madrid sunset."
+    },
+    {
+     "layout": "feature",
+     "bg": "tiles",
+     "title": "VALENCIA",
+     "when": "14 Feb 2023",
+     "place": "Valencia Airport",
+     "note": "The Spanish exchange adventure begins.",
+     "photos": [
+      {
+       "src": "2023/07-valencia-airport.jpg",
+       "cap": "With his friend's dad",
+       "when": "14 Feb",
+       "pos": "50% 40%"
+      }
+     ],
+     "say": "On the fourteenth of February, Valencia Airport. Joseph's exchange year in Spain was really happening."
+    },
+    {
+     "layout": "duo",
+     "bg": "pink",
+     "title": "SPRING",
+     "when": "March & April 2023",
+     "photos": [
+      {
+       "src": "2023/08-king.jpg",
+       "cap": "King Joseph",
+       "when": "16 Mar",
+       "pos": "50% 30%"
+      },
+      {
+       "src": "2023/09-anna.jpg",
+       "cap": "With Anna",
+       "when": "23 Apr",
+       "pos": "50% 30%"
+      }
+     ],
+     "say": "In March, a throwback to little King Joseph in his crown and cape. And in April, Joseph with Anna in Spain."
+    },
+    {
+     "layout": "phone",
+     "bg": "night",
+     "title": "3:51 AM",
+     "when": "1 May 2023",
+     "note": "Writing randomly #1",
+     "photos": [
+      {
+       "src": "2023/10-writing.jpg",
+       "cap": "Writing randomly #1",
+       "when": "1 May, 3:51 am"
+      }
+     ],
+     "say": "The first of May, three fifty one in the morning. Some late-night thoughts Joseph wrote down. Tap the phone to read them."
+    },
+    {
+     "layout": "duo",
+     "bg": "kraft",
+     "title": "MAY & JUNE",
+     "when": "May & June 2023",
+     "photos": [
+      {
+       "src": "2023/11-parents-may.jpg",
+       "cap": "Mum & Dad",
+       "when": "13 May"
+      },
+      {
+       "src": "2023/12-george.jpg",
+       "cap": "Superhero George",
+       "when": "2 June",
+       "pos": "50% 25%"
+      }
+     ],
+     "say": "And to finish, sunshine for Mum and Dad on the thirteenth of May, and George as a superhero on the second of June."
+    },
+    {
+     "layout": "feature",
+     "bg": "lined",
+     "title": "WIMBLEDON",
+     "when": "6 July 2023",
+     "place": "All England Lawn Tennis Club",
+     "note": "Strawberries-and-cream weather on the grass courts.",
+     "photos": [
+      {
+       "src": "2023/13-wimbledon.jpg",
+       "cap": "A day at Wimbledon",
+       "when": "6 July",
+       "pos": "50% 50%"
+      }
+     ],
+     "say": "July begins at Wimbledon, on the sixth, with a perfect summer day by the grass courts."
+    },
+    {
+     "layout": "duo",
+     "bg": "gingham",
+     "title": "JULY",
+     "when": "July 2023",
+     "photos": [
+      {
+       "src": "2023/14-george-tie.jpg",
+       "cap": "George gets a tie lesson",
+       "when": "10 July",
+       "pos": "50% 30%"
+      },
+      {
+       "src": "2023/15-tennis.jpg",
+       "cap": "Joseph after tennis",
+       "when": "26 July",
+       "pos": "60% 35%"
+      }
+     ],
+     "say": "On the tenth of July, George got a little help with his tie. And on the twenty sixth, Joseph, fresh off the tennis court."
+    },
+    {
+     "layout": "trio",
+     "bg": "kraft",
+     "title": "AUGUST",
+     "when": "Summer 2023",
+     "note": "Silly faces and summer days.",
+     "photos": [
+      {
+       "src": "2023/16-mannequin.jpg",
+       "cap": "The family (plus two)",
+       "when": "27 July",
+       "pos": "45% 40%"
+      },
+      {
+       "src": "2023/17-pizza.jpg",
+       "cap": "Pizza time",
+       "when": "8 Aug",
+       "pos": "50% 30%"
+      },
+      {
+       "src": "2023/18-grandma-hat.jpg",
+       "cap": "Grandma salutes",
+       "when": "19 Aug",
+       "place": "National Museum of the Royal Navy",
+       "pos": "50% 25%"
+      }
+     ],
+     "say": "Late July, the whole family posed with some new mannequin friends. On the eighth of August, pizza time. And on the nineteenth, Grandma saluting in a navy captain's hat."
+    },
+    {
+     "layout": "feature",
+     "bg": "tiles",
+     "title": "VALENCIA",
+     "when": "15 Sept 2023",
+     "place": "La Petxina, València",
+     "note": "Back in Spain, swinging into autumn.",
+     "photos": [
+      {
+       "src": "2023/19-swing.jpg",
+       "cap": "Joseph on the swing",
+       "when": "15 Sept",
+       "land": true,
+       "pos": "45% 50%"
+      }
+     ],
+     "say": "In September, back to Valencia. Joseph on a swing in La Petxina, on the fifteenth."
+    },
+    {
+     "layout": "duo",
+     "bg": "snow",
+     "title": "NOVEMBER",
+     "when": "November 2023",
+     "photos": [
+      {
+       "src": "2023/20-food.jpg",
+       "cap": "Great food",
+       "when": "5 Nov"
+      },
+      {
+       "src": "2023/21-kingston.jpg",
+       "cap": "Grandpa & Granny",
+       "when": "24 Nov",
+       "place": "Kingston upon Thames",
+       "pos": "55% 40%"
+      }
+     ],
+     "say": "And to finish 2023: a delicious dinner on the fifth of November, and Grandpa and Granny by the river in Kingston upon Thames on the twenty fourth."
+    }
+   ]
+  },
+  {
+   "year": "2024",
+   "cover": {
+    "sub": "Home, Spain and everyone in between"
+   },
+   "pages": [
+    {
+     "layout": "trio",
+     "bg": "snow",
+     "title": "JANUARY",
+     "when": "January 2024",
+     "note": "A new year, a cat, and some very old treasures.",
+     "photos": [
+      {
+       "src": "2024/01-baisey.jpg",
+       "cap": "Baisey & me",
+       "when": "1 Jan",
+       "pos": "50% 40%"
+      },
+      {
+       "src": "2024/02-baby-teddy.jpg",
+       "cap": "Baby Joseph & teddy",
+       "when": "2 Jan",
+       "pos": "60% 40%"
+      },
+      {
+       "src": "2024/03-grandparents-coffee.jpg",
+       "cap": "Coffee with the grandparents",
+       "when": "18 Jan"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "tiles",
+     "title": "FEBRUARY",
+     "when": "11 Feb 2024",
+     "photos": [
+      {
+       "src": "2024/04-valencia.jpg",
+       "cap": "Back in Valencia",
+       "when": "11 Feb",
+       "place": "Valencia",
+       "pos": "35% 55%"
+      },
+      {
+       "src": "2024/05-ruben-esme.jpg",
+       "cap": "Ruben & Esme",
+       "when": "11 Feb",
+       "place": "UK"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "pink",
+     "title": "SPRING",
+     "when": "March & April 2024",
+     "photos": [
+      {
+       "src": "2024/06-snickers.jpg",
+       "cap": "Snickers emergency",
+       "when": "3 Mar",
+       "pos": "40% 45%"
+      },
+      {
+       "src": "2024/07-george.jpg",
+       "cap": "George",
+       "when": "14 Apr",
+       "pos": "50% 35%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "phone",
+     "bg": "night",
+     "title": "MAY",
+     "when": "8 May 2024",
+     "note": "A video call with Anna and her dogs.",
+     "photos": [
+      {
+       "src": "2024/08-videocall.jpg",
+       "cap": "Video call",
+       "when": "8 May"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "polaroids",
+     "bg": "gingham",
+     "title": "SUMMER",
+     "when": "May to July 2024",
+     "note": "Sunshine, tennis and one very suspicious cherry.",
+     "photos": [
+      {
+       "src": "2024/09-mum-granny.jpg",
+       "cap": "Mum & Granny",
+       "when": "21 May",
+       "pos": "50% 30%"
+      },
+      {
+       "src": "2024/10-ruben-racket.jpg",
+       "cap": "Ruben's giant racket",
+       "when": "20 June",
+       "pos": "50% 35%"
+      },
+      {
+       "src": "2024/11-cherry.jpg",
+       "cap": "Cherry face",
+       "when": "7 July",
+       "pos": "50% 50%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "feature",
+     "bg": "lined",
+     "title": "JULY",
+     "when": "21 July 2024",
+     "note": "A sea swim to remember.",
+     "photos": [
+      {
+       "src": "2024/12-swim.jpg",
+       "cap": "Into the sea",
+       "when": "21 July",
+       "pos": "60% 40%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "trio",
+     "bg": "kraft",
+     "title": "AUTUMN",
+     "when": "September to November 2024",
+     "note": "Good food and the people who matter most.",
+     "photos": [
+      {
+       "src": "2024/13-eating.jpg",
+       "cap": "Lunch, mid-bite",
+       "when": "21 Sept",
+       "pos": "50% 35%"
+      },
+      {
+       "src": "2024/14-madrid.jpg",
+       "cap": "Grandparents, Esme & me",
+       "when": "30 Oct",
+       "place": "Madrid"
+      },
+      {
+       "src": "2024/15-family-dinner.jpg",
+       "cap": "Family dinner",
+       "when": "1 Nov"
+      }
+     ],
+     "say": ""
+    }
+   ]
+  },
+  {
+   "year": "2025",
+   "cover": {
+    "sub": "The year the Malvika era began"
+   },
+   "pages": [
+    {
+     "layout": "feature",
+     "bg": "lined",
+     "title": "JANUARY",
+     "when": "29 January 2025",
+     "note": "Thumbs up. Kevin, less convinced.",
+     "photos": [
+      {
+       "src": "2025/01-thumbs-kevin.jpg",
+       "cap": "Me & Kevin",
+       "when": "29 Jan",
+       "pos": "70% 55%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "grid",
+     "bg": "pink",
+     "title": "FEBRUARY",
+     "bottom": "FEB 2025",
+     "photos": [
+      {
+       "src": "2025/02-kevin-lights.jpg",
+       "cap": "Kevin vs the fairy lights",
+       "when": "1 Feb",
+       "pos": "65% 30%"
+      },
+      {
+       "src": "2025/03-dumplings.jpg",
+       "cap": "Dumpling night",
+       "when": "4 Feb",
+       "pos": "50% 60%"
+      },
+      {
+       "src": "2025/04-madrid-friend.jpg",
+       "cap": "Friends in Madrid",
+       "when": "17 Feb",
+       "pos": "50% 35%",
+       "place": "Madrid"
+      },
+      {
+       "src": "2025/05-anna-dog.jpg",
+       "cap": "Anna & her dog",
+       "when": "22 Feb",
+       "pos": "45% 40%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "trio",
+     "bg": "kraft",
+     "title": "MARCH",
+     "when": "March 2025",
+     "note": "A brush, a bottle and a Kevin.",
+     "photos": [
+      {
+       "src": "2025/06-brush.jpg",
+       "cap": "Saved, for reasons",
+       "when": "7 Mar",
+       "pos": "50% 35%"
+      },
+      {
+       "src": "2025/07-mini-bottle.jpg",
+       "cap": "Tiny bottle, serious face",
+       "when": "8 Mar",
+       "pos": "50% 40%"
+      },
+      {
+       "src": "2025/08-kevin-kiss.jpg",
+       "cap": "Kevin & friend",
+       "when": "28 Mar",
+       "pos": "50% 35%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "tiles",
+     "title": "APRIL",
+     "when": "April 2025",
+     "photos": [
+      {
+       "src": "2025/09-chopped.jpg",
+       "cap": "Looking chopped",
+       "when": "8 Apr",
+       "pos": "50% 40%"
+      },
+      {
+       "src": "2025/10-eddie-ian.jpg",
+       "cap": "Eddie & Grandad Ian",
+       "when": "15 Apr",
+       "pos": "45% 45%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "gingham",
+     "title": "MAY",
+     "when": "May 2025",
+     "photos": [
+      {
+       "src": "2025/11-garden-three.jpg",
+       "cap": "The boys & Grandad",
+       "when": "7 May",
+       "pos": "50% 30%",
+       "place": "Grandad's garden"
+      },
+      {
+       "src": "2025/12-parents.jpg",
+       "cap": "Mum & Dad",
+       "when": "8 May",
+       "pos": "50% 35%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "snow",
+     "title": "JUNE",
+     "when": "19 June 2025",
+     "photos": [
+      {
+       "src": "2025/13-grandparents.jpg",
+       "cap": "Grandparents' day",
+       "when": "19 June",
+       "pos": "50% 35%"
+      },
+      {
+       "src": "2025/14-granny-sally.jpg",
+       "cap": "Granny & me",
+       "when": "19 June",
+       "pos": "50% 40%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "polaroids",
+     "bg": "dots",
+     "title": "SUMMER",
+     "when": "July to September 2025",
+     "note": "Mountains, sunshine and one judgemental cow.",
+     "photos": [
+      {
+       "src": "2025/15-stick.jpg",
+       "cap": "Mountain king",
+       "when": "16 July",
+       "pos": "50% 35%"
+      },
+      {
+       "src": "2025/16-sun.jpg",
+       "cap": "My JoJo in the sun",
+       "when": "20 Aug",
+       "pos": "50% 40%"
+      },
+      {
+       "src": "2025/17-cow.jpg",
+       "cap": "A cow. Staring.",
+       "when": "3 Sept",
+       "pos": "45% 50%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "trio",
+     "bg": "kraft",
+     "title": "AUTUMN",
+     "when": "September & October 2025",
+     "note": "A wounded eye, then off to London.",
+     "photos": [
+      {
+       "src": "2025/18-napkin.jpg",
+       "cap": "Napkin on the eye",
+       "when": "17 Sept",
+       "pos": "55% 40%"
+      },
+      {
+       "src": "2025/19-trafalgar.jpg",
+       "cap": "Trafalgar Sq.",
+       "when": "4 Oct",
+       "pos": "45% 35%",
+       "place": "London"
+      },
+      {
+       "src": "2025/20-police.jpg",
+       "cap": "Same square",
+       "when": "4 Oct",
+       "pos": "50% 35%",
+       "place": "London"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "map",
+     "title": "BARCELONA",
+     "when": "3 & 4 November 2025",
+     "photos": [
+      {
+       "src": "2025/21-sagrada.jpg",
+       "cap": "Sagrada Família",
+       "when": "3 Nov",
+       "pos": "50% 30%",
+       "place": "Barcelona"
+      },
+      {
+       "src": "2025/22-liz-jackson.jpg",
+       "cap": "Liz & Jackson",
+       "when": "4 Nov",
+       "pos": "50% 50%",
+       "place": "Barcelona Sants"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "phone",
+     "bg": "night",
+     "title": "THE CALL",
+     "when": "18 November 2025",
+     "note": "The first time you video called me. I was busy talking to Hamsini… and then the Malvika era began.",
+     "photos": [
+      {
+       "src": "2025/23-first-call.jpg",
+       "cap": "The Malvika era begins",
+       "when": "18 Nov",
+       "pos": "50% 40%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "feature",
+     "bg": "pink",
+     "title": "US",
+     "when": "22 November 2025",
+     "note": "Our very first photo together.",
+     "photos": [
+      {
+       "src": "2025/24-first-photo.jpg",
+       "cap": "You & me",
+       "when": "22 Nov",
+       "pos": "50% 30%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "feature",
+     "bg": "night",
+     "title": "ROSES",
+     "when": "28 November 2025",
+     "note": "The rose garden at the Royal Hospital. Our second kiss.",
+     "photos": [
+      {
+       "src": "2025/25-rose-garden.jpg",
+       "cap": "The rose garden",
+       "when": "28 Nov",
+       "pos": "50% 60%",
+       "place": "London"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "snow",
+     "title": "DECEMBER",
+     "when": "December 2025",
+     "photos": [
+      {
+       "src": "2025/26-malvika-face.jpg",
+       "cap": "My face, on his phone",
+       "when": "16 Dec",
+       "pos": "50% 45%"
+      },
+      {
+       "type": "video",
+       "src": "2025/27-capcut.mp4",
+       "poster": "2025/27-capcut-poster.jpg",
+       "cap": "▶ Making CapCuts",
+       "when": "25 Dec"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "letter",
+     "bg": "words",
+     "title": "To be continued…",
+     "note": "The best year is yet to start.",
+     "sign": "M ♥",
+     "photos": [],
+     "say": "",
+     "word": "us"
+    }
+   ]
+  },
+  {
+   "year": "2026",
+   "cover": {
+    "sub": "The year you asked me to be yours"
+   },
+   "pages": [
+    {
+     "layout": "duo",
+     "bg": "snow",
+     "title": "NEW YEAR",
+     "when": "1 January 2026",
+     "photos": [
+      {
+       "src": "2026/01-eddie-pimple.jpg",
+       "cap": "Eddie's forehead guest",
+       "when": "1 Jan",
+       "pos": "50% 30%"
+      },
+      {
+       "src": "2026/02-couch.jpg",
+       "cap": "Couch acrobatics",
+       "when": "1 Jan",
+       "pos": "60% 35%",
+       "place": "Grandparents' house"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "feature",
+     "bg": "pink",
+     "title": "THE QUESTION",
+     "when": "5 January 2026",
+     "note": "Richmond Park. You asked me to be your girlfriend, and the deer were our witnesses.",
+     "photos": [
+      {
+       "src": "2026/03-richmond-deer.jpg",
+       "cap": "Richmond Park",
+       "when": "5 Jan",
+       "pos": "55% 50%",
+       "place": "London"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "gingham",
+     "title": "FEBRUARY",
+     "when": "February 2026",
+     "photos": [
+      {
+       "src": "2026/04-makeup.jpg",
+       "cap": "Makeup by Malvika",
+       "when": "2 Feb",
+       "pos": "45% 35%"
+      },
+      {
+       "src": "2026/05-call-feb.jpg",
+       "cap": "Late-night call",
+       "when": "5 Feb",
+       "pos": "50% 45%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "night",
+     "title": "MARCH",
+     "when": "7 March 2026",
+     "photos": [
+      {
+       "src": "2026/06-floor.jpg",
+       "cap": "Mid-call, bum to the camera",
+       "when": "7 Mar",
+       "pos": "45% 70%"
+      },
+      {
+       "src": "2026/07-indian-attire.jpg",
+       "cap": "Malvika in all her glory",
+       "when": "7 Mar",
+       "pos": "50% 40%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "trio",
+     "bg": "kraft",
+     "title": "APRIL",
+     "when": "April 2026",
+     "note": "A dead laptop, Easter, and very serious 'project' research.",
+     "photos": [
+      {
+       "src": "2026/08-dell.jpg",
+       "cap": "RIP, old Dell",
+       "when": "2 Apr",
+       "pos": "50% 50%"
+      },
+      {
+       "src": "2026/09-easter.jpg",
+       "cap": "Easter",
+       "when": "4 Apr",
+       "pos": "45% 40%"
+      },
+      {
+       "src": "2026/10-amsterdam.jpg",
+       "cap": "Amsterdam 'project'",
+       "when": "14 Apr",
+       "pos": "40% 40%",
+       "place": "Amsterdam"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "trio",
+     "bg": "dots",
+     "title": "MAY",
+     "when": "May 2026",
+     "note": "Friends, Westminster and his favourite photo of me.",
+     "photos": [
+      {
+       "src": "2026/11-hook-road.jpg",
+       "cap": "The Hook Road lot",
+       "when": "13 May",
+       "pos": "50% 50%"
+      },
+      {
+       "src": "2026/12-westminster.jpg",
+       "cap": "Westminster",
+       "when": "16 May",
+       "pos": "50% 40%",
+       "place": "London"
+      },
+      {
+       "src": "2026/13-dead-duck.jpg",
+       "cap": "His favourite (dead duck)",
+       "when": "22 May",
+       "pos": "50% 40%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "pink",
+     "title": "JUNE",
+     "when": "June 2026",
+     "photos": [
+      {
+       "src": "2026/14-glory.jpg",
+       "cap": "In all her glory",
+       "when": "7 June",
+       "pos": "50% 35%"
+      },
+      {
+       "src": "2026/15-teddy.jpg",
+       "cap": "£90 teddy. Worth it.",
+       "when": "9 June",
+       "pos": "50% 35%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "feature",
+     "bg": "lined",
+     "title": "GRADUATION",
+     "when": "29 July 2026",
+     "note": "Joseph Simpson, graduate. So proud of you.",
+     "photos": [
+      {
+       "src": "2026/17-graduation.jpg",
+       "cap": "Graduation day",
+       "when": "29 July",
+       "pos": "50% 35%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "gingham",
+     "title": "SUMMER",
+     "when": "July & August 2026",
+     "photos": [
+      {
+       "src": "2026/16-dad-west-end.jpg",
+       "cap": "Dad in the West End",
+       "when": "14 July",
+       "pos": "50% 35%",
+       "place": "London"
+      },
+      {
+       "src": "2026/18-family-dinner.jpg",
+       "cap": "Family dinner",
+       "when": "11 Aug",
+       "pos": "50% 40%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "map",
+     "title": "ITALY",
+     "when": "22 August 2026",
+     "photos": [
+      {
+       "src": "2026/19-pisa.jpg",
+       "cap": "Holding up Pisa",
+       "when": "22 Aug",
+       "pos": "60% 40%",
+       "place": "Pisa"
+      },
+      {
+       "src": "2026/20-van-nap.jpg",
+       "cap": "The great van nap",
+       "when": "22 Aug",
+       "pos": "50% 40%",
+       "place": "Italy"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "trio",
+     "bg": "kraft",
+     "title": "SEPTEMBER",
+     "when": "September 2026",
+     "note": "George, a big day for me, and a Toby Carvery date.",
+     "photos": [
+      {
+       "src": "2026/21-george.jpg",
+       "cap": "George",
+       "when": "2 Sept",
+       "pos": "50% 40%"
+      },
+      {
+       "src": "2026/22-bright-network-call.jpg",
+       "cap": "Before my Bright Network event",
+       "when": "11 Sept",
+       "pos": "50% 35%"
+      },
+      {
+       "src": "2026/23-toby-carvery.jpg",
+       "cap": "Us at Toby Carvery",
+       "when": "27 Sept",
+       "pos": "50% 35%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "dots",
+     "title": "AUTUMN",
+     "when": "October & November 2026",
+     "photos": [
+      {
+       "src": "2026/24-daniel.jpg",
+       "cap": "Daniel, looking like Jesus",
+       "when": "20 Oct",
+       "pos": "50% 30%"
+      },
+      {
+       "src": "2026/25-baisey-mum.jpg",
+       "cap": "Baisey & Mum",
+       "when": "17 Nov",
+       "pos": "35% 60%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "duo",
+     "bg": "snow",
+     "title": "DECEMBER",
+     "when": "December 2026",
+     "photos": [
+      {
+       "src": "2026/26-winter-wonderland.jpg",
+       "cap": "Winter Wonderland",
+       "when": "2 Dec",
+       "pos": "50% 55%",
+       "place": "London"
+      },
+      {
+       "src": "2026/27-tired.jpg",
+       "cap": "Very tired. The last photo of 2026.",
+       "when": "12 Dec",
+       "pos": "50% 40%"
+      }
+     ],
+     "say": ""
+    },
+    {
+     "layout": "letter",
+     "bg": "words",
+     "word": "us",
+     "title": "Merry Christmas, JoJo",
+     "note": "That's our 2026: every call, every deer, every £90 teddy. I hope the next chapter is filled with even more happiness, and with everyone in this town who loves you.",
+     "sign": "M ♥",
+     "photos": [],
+     "say": ""
+    }
+   ]
+  }
+ ],
+ "name": "JOSEPH",
+ "shelfYears": "2022–2026",
+ "curator": "Curated with love, by Malvika",
+ "shelfPhoto": "2022/00-march-grandparents.jpg",
+ "librarian": [
+  "Hello, my dearest.",
+  "I'm Malvika, your virtual librarian.",
+  "This library is a record of your life from 2022 to 2026, and of all the people in it.",
+  "These last few years you have grown so much. Look closely at every page and you'll see it: you are surrounded by people who love you.",
+  "Your mum and dad, your brothers, your grandparents, your whole family. I am not the only one who loves you.",
+  "So you are never alone, even on the days it feels like you are.",
+  "And even if I'm not there someday, you can open this, remember me, and remember all of them.",
+  "Now, pick a book from the shelf, and let's take a walk through your memories."
+ ],
+ "bannerSub": "Tap to come inside"
+}
