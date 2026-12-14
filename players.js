@@ -3,7 +3,7 @@
    Joseph is the owner. Everyone else is a guest with their own coins,
    look and progress. Saves live in localStorage on this device only. */
 (function(){
-const MAX=5, OWNER='Joseph', DBK='jojoPlayers';
+const MAX=7, OWNER='Joseph', DBK='jojoPlayers';
 const KEYS=['jojoTown','jojoCafe','jojoLeb','jojoTravel','jojoLibToured','jips-three-letters-v1','jojoStadium'];
 /* Family in the "Someone new?" dropdown. full = the name shown (they can change it).
    hi = Malvika's first line to them. Edit the words between the quotes to change anything. */
@@ -46,7 +46,7 @@ const JP=window.JP={MAX,OWNER,
  add(raw,fk){const [name,err]=JP.checkName(raw);if(err)return err;const d=db();const t=ownerTown(d);const f=fk?FAMILY.find(x=>x.k===fk):null;if(f){t.look={skin:'#f4d6c4',eyes:'#4a3a2a',brows:true,glasses:'none',beard:'none',shoes:'white',hat:'none',...f.L};if(f.k==='Edward')t.readAll=true}d.data[name]={jojoTown:JSON.stringify(t)};d.list.push({name,created:Date.now(),fam:f?f.r:undefined,fk:f?f.k:undefined});put(d);return ''},
  remove(name){const d=db();if(name===OWNER)return;if(d.active===name){load(d.data[OWNER]||{});delete d.data[OWNER];d.active=OWNER;ss.del('jpOk')}delete d.data[name];d.list=d.list.filter(p=>p.name!==name);put(d)},
  restart(name,clearPin){const d=db();let fresh={};if(name!==OWNER){const t=ownerTown(d);const f=famOf(name);if(f){t.look={skin:'#f4d6c4',eyes:'#4a3a2a',brows:true,glasses:'none',beard:'none',shoes:'white',hat:'none',...f.L};if(f.k==='Edward')t.readAll=true}fresh={jojoTown:JSON.stringify(t)}}if(d.active===name){load(fresh)}else d.data[name]=fresh;if(clearPin)d.list.forEach(p=>{if(p.name===name)delete p.pin});put(d)},
- resetAll(){KEYS.forEach(ls.del);ls.del(DBK);ss.del('jpOk')},
+ resetAll(){KEYS.forEach(ls.del);ls.del(DBK);ls.del('jojoGameNight');ss.del('jpOk')},
  look(name){const d=db();const src=name===d.active?ls.get('jojoTown'):(d.data[name]||{}).jojoTown;try{return (JSON.parse(src||'{}')).look||null}catch(e){return null}},
  coins(name){const d=db();const src=name===d.active?ls.get('jojoTown'):(d.data[name]||{}).jojoTown;try{const c=JSON.parse(src||'{}').coins;return typeof c==='number'?c:20}catch(e){return 20}},
  /* the picker. onSame(): called when the person unlocks whoever is already active */

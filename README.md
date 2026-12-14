@@ -23,7 +23,7 @@ A Christmas present for Joseph. Open `index.html` to enter the town.
 
 - Progress is saved on the phone that plays it (in the browser). Joseph's phone keeps his game;
   another phone starts fresh.
-- Up to 5 players per phone. Joseph is the owner; guests get their own coins, look and progress.
+- Up to 7 players per phone. Joseph is the owner; guests get their own coins, look and progress.
 - Everyone chooses a 6-digit code when they first play, and enters it each time they open the game.
 - Only Joseph can remove players, restart someone or reset the town ("Manage players", then his code).
 - Forgot a code? A guest can restart their own game with a new code. If Joseph forgets his,
