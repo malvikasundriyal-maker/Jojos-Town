@@ -230,7 +230,7 @@ function results(o){const id=cur;const d=ST.diff[id];
  $('rMenu').onclick=()=>{$('ov').classList.add('hidden');showMenu()};
  $('rAgain').onclick=()=>{$('ov').classList.add('hidden');startGame(id)};
  $('rHow').onclick=()=>{$('ov').classList.add('hidden');howCard(id,false,()=>startGame(id))}}
-function record(id,score){const d=ST.diff[id];const rec=score>(ST.best[id][d]||0);if(rec)ST.best[id][d]=score;save();return rec}
+function record(id,score){const d=ST.diff[id];const rec=score>(ST.best[id][d]||0);if(rec)ST.best[id][d]=score;save();try{window.NET&&NET.score(id,score,{diff:d})}catch(e){}return rec}
 
 $('trophyB').onclick=()=>{const n=Object.keys(ST.tr).length;$('ovC').innerHTML=`<h2>🏆 Trophy Cabinet</h2><p class="ab">${n} of ${TROPHIES.length} won. Locked ones show what you need to do.</p>
  <div class="trs">${TROPHIES.map(t=>`<div class="tr ${ST.tr[t.id]?'':'lock'}"><i>${t.i}</i>${t.n}<small>${t.d}${ST.tr[t.id]?'<br>✅ Won '+new Date(ST.tr[t.id]).toLocaleDateString('en-GB'):''}</small></div>`).join('')}</div>

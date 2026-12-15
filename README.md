@@ -31,3 +31,11 @@ A Christmas present for Joseph. Open `index.html` to enter the town.
 - The letters on the library desk only open for Joseph.
 - Anyone who has the link can open the site, so the letters and photos are only as private as the link.
 - If you change a photo or file later, upload it again with the same name and GitHub updates the site.
+
+## Online (Firebase)
+
+- The game connects to the Firebase project "jojos-town" (settings at the top of net.js).
+- Online page: who's online, coins, gifts, nudges, invites, live Ludo / Quiz Night / Who's Most Likely To,
+  leaderboards (today, week, month, all time) and head-to-head records. Joseph's controls are at the bottom.
+- Anyone can log in on another phone with their name and 6-digit code; their progress follows them.
+- If the internet is down the game still works; online features wait until it's back.

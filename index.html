@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script src="players.js"></script>
+<script src="net.js"></script>
 <script src="voice.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
@@ -189,6 +190,7 @@ input,textarea{font-size:16px!important}
     <button data-m="shop"><i>🎁</i><span>Decoration shop<small>Spend your coins</small></span></button>
     <button data-m="talk"><i>💬</i><span>Talk to Malvika<small>Hear her welcome again</small></span></button>
     <button data-m="coins"><i>🪙</i><span>What can I do with my coins?<small>Malvika explains where to spend them</small></span></button>
+    <button data-m="online"><i>🌐</i><span>Online<small>Who's online, send coins and gifts, play live, leaderboards</small></span></button>
     <button data-m="night"><i>🎲</i><span>Game Night<small>Ludo, Quiz Night and Who's most likely to… on one phone</small></span></button>
     <button data-m="who"><i>👥</i><span>Who's playing?<small>Switch player or add someone. Each player has a 6-digit code</small></span></button>
     <button data-m="rough"><i>🫶</i><span>I'm having a rough day<small>Malvika has something to say</small></span></button>
@@ -832,7 +834,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m&&m.id!=='mHeart'){m.classList.add('hidden');resumeIntro()}}));
 $('menuB').addEventListener('click',()=>$('mMenu').classList.remove('hidden'));
 $('mMenu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$('mMenu').classList.add('hidden');const m=b.dataset.m;
-  if(m==='char')openChar();if(m==='town')openTown();if(m==='shop')openShop();if(m==='talk'){if(malv){malv.i=jojo.i;malv.j=jojo.j+1}intro()}if(m==='coins'){if(malv){malv.i=jojo.i;malv.j=jojo.j+1}coinTour()}if(m==='who'){JP.show(null,{closable:true})}if(m==='night'){try{speechSynthesis.cancel()}catch(e){}location.href='gamenight.html'}if(m==='rough'){quip('rough');for(let k=0;k<6;k++)setTimeout(()=>sfx('pop'),k*120)}});
+  if(m==='char')openChar();if(m==='town')openTown();if(m==='shop')openShop();if(m==='talk'){if(malv){malv.i=jojo.i;malv.j=jojo.j+1}intro()}if(m==='coins'){if(malv){malv.i=jojo.i;malv.j=jojo.j+1}coinTour()}if(m==='who'){JP.show(null,{closable:true})}if(m==='online'){try{speechSynthesis.cancel()}catch(e){}location.href='online.html'}if(m==='night'){try{speechSynthesis.cancel()}catch(e){}location.href='gamenight.html'}if(m==='rough'){quip('rough');for(let k=0;k<6;k++)setTimeout(()=>sfx('pop'),k*120)}});
 
 /* character */
 const CO={

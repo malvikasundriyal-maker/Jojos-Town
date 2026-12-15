@@ -39,7 +39,10 @@ const JP=window.JP={MAX,OWNER,
  call(name){return name||db().active},
  hasPin(name){const p=db().list.find(x=>x.name===name);return !!(p&&p.pin)},
  checkPin(name,pin){const p=db().list.find(x=>x.name===name);return !!(p&&p.pin&&p.pin===hsh(name,pin))},
- setPin(name,pin){const d=db();d.list.forEach(p=>{if(p.name===name)p.pin=pin?hsh(name,pin):undefined});put(d)},
+ setPin(name,pin){const d=db();d.list.forEach(p=>{if(p.name===name){p.pin=pin?hsh(name,pin):undefined;if(pin&&p.online)p.newPin=true}});put(d)},
+ pinHash(name){const p=db().list.find(x=>x.name===name);return p&&p.pin||null},hashOf:(name,pin)=>hsh(name,pin),
+ seat(name){return db().list.find(x=>x.name===name)||null},
+ patchSeat(name,o){const d=db();d.list.forEach(p=>{if(p.name===name)Object.assign(p,o)});put(d)},
  unlocked(){return ss.get('jpOk')===db().active},
  switchTo(name,hash='#play'){const d=db();ss.set('jpOk',name);if(name===d.active){return}d.data[d.active]=snap();load(d.data[name]||{});delete d.data[name];d.active=name;d.list.forEach(p=>{if(p.name===name)p.last=Date.now()});put(d);location.href='index.html'+hash;setTimeout(()=>location.reload(),50)},
  checkName(raw){const name=String(raw||'').trim().replace(/\s+/g,' ').slice(0,20);const d=db();if(!name)return ['','Type a name first.'];if(d.list.some(p=>p.name.toLowerCase()===name.toLowerCase()))return [name,`${name} already has a seat.`];if(d.list.length>=MAX)return [name,`The town is full: ${MAX} players max. Joseph can remove someone in Manage players.`];return [name,'']},
@@ -54,9 +57,9 @@ const JP=window.JP={MAX,OWNER,
   let pendFk='',manage=false,arm='',view='list',pv=null,code='',tmp='',fails={},lockUntil=0;
   const say=t=>{try{if(window.VOX&&VOX.readAll&&VOX.readAll())VOX.say(t,'Malvika')}catch(e){}};
   const avatar=(cv,name,owner)=>{const c=cv.getContext('2d');c.fillStyle=owner?'#f6e2b8':'#e8e0f4';c.fillRect(0,0,cv.width,cv.height);if(typeof drawPerson==='function'){const L=JP.look(name)||{skin:'#f4d6c4',hair:'#4a3020',hs:owner?'wavy':'short',top:owner?'puffer':'hoodie',topC:owner?'#17171c':'#8a8f98',legs:'jeans',shoes:'white',brows:true};try{drawPerson(c,cv.width/2,cv.height-4,{...L,mood:'happy'},cv.width/53)}catch(e){}}else{c.fillStyle='#7a2f3a';c.font=`700 ${cv.width*.4}px Fraunces,serif`;c.textAlign='center';c.fillText((name||'?')[0],cv.width/2,cv.height*.6)}};
-  const done=name=>{ss.set('jpOk',name);if(name===db().active){document.removeEventListener('keydown',keys);el.remove();onSame&&onSame()}else JP.switchTo(name)};
+  const done=name=>{ss.set('jpOk',name);if(name===db().active){try{window.dispatchEvent(new Event('jojo-unlocked'))}catch(e){};document.removeEventListener('keydown',keys);el.remove();onSame&&onSame()}else JP.switchTo(name)};
   /* pin pad: pv={name,mode:'enter'|'create'|'confirm'|'owner',isNew} */
-  const pinView=(msg='')=>{const owner=pv.name===OWNER;const T={enter:[`Hi ${JP.call(pv.name)}!`,'Enter your 6-digit code.'],owner:['Joseph only 🔒','Only Joseph can manage players. Joseph, enter your code.'],create:[pv.isNew?`Welcome, ${JP.call(pv.name)}!`:`Hi ${JP.call(pv.name)}!`,'Choose a 6-digit code. You’ll need it every time you play, so pick one you’ll remember.'],confirm:['Type it again','Enter the same 6 digits again to confirm.']}[pv.mode];
+  const pinView=(msg='')=>{const owner=pv.name===OWNER;const T={enter:[`Hi ${JP.call(pv.name)}!`,'Enter your 6-digit code.'],owner:['Joseph only 🔒','Only Joseph can manage players. Joseph, enter your code.'],online:[`Welcome back, ${pv.name}!`,'This name already has an account online. Enter its 6-digit code to play on this phone.'],create:[pv.isNew?`Welcome, ${JP.call(pv.name)}!`:`Hi ${JP.call(pv.name)}!`,'Choose a 6-digit code. You’ll need it every time you play, so pick one you’ll remember.'],confirm:['Type it again','Enter the same 6 digits again to confirm.']}[pv.mode];
    const lk=Date.now()<lockUntil;
    el.innerHTML=`<div class="jpStars"></div><div class="jpCard jpPinC"><canvas class="jpAv" width="120" height="150"></canvas><div class="jpH"><b>${esc(T[0])}</b><small>${esc(T[1])}</small></div>
     <div class="jpDots" aria-label="${code.length} of 6 digits entered">${[0,1,2,3,4,5].map(k=>`<i class="${k<code.length?'f':''}"></i>`).join('')}</div>
@@ -72,6 +75,8 @@ const JP=window.JP={MAX,OWNER,
   const submit=()=>{const c=code;code='';
    if(pv.mode==='enter'||pv.mode==='owner'){const who=pv.mode==='owner'?OWNER:pv.name;if(JP.checkPin(who,c)){fails[who]=0;if(pv.mode==='owner'){manage=true;view='list';return draw('Manage mode is on.')}return done(who)}
     fails[who]=(fails[who]||0)+1;if(fails[who]>=5){fails[who]=0;lockUntil=Date.now()+30000;setTimeout(()=>{if(view==='pin')pinView()},30200)}el.querySelector('.jpDots')&&el.querySelector('.jpDots').classList.add('shake');return setTimeout(()=>pinView('That’s not the right code. Try again.'),350)}
+   if(pv.mode==='online'){if(hsh(pv.name,c)!==pv.rec.pin){el.querySelector('.jpDots')&&el.querySelector('.jpDots').classList.add('shake');return setTimeout(()=>pinView('That\u2019s not the right code. Forgot it? Ask Joseph to restart you.'),350)}
+    const err=JP.add(pv.name,pendFk||pv.rec.fk||'');if(err){view='list';return draw(err)}const d=db();d.list.forEach(p=>{if(p.name===pv.name){p.pin=pv.rec.pin;p.online=true;if(pv.rec.resetAt)p.resetSeen=pv.rec.resetAt;if(pv.save)p.syncTs=pv.save.ts}});if(pv.save&&pv.save.data)d.data[pv.name]=pv.save.data;put(d);return done(pv.name)}
    if(pv.mode==='create'){tmp=c;pv.mode='confirm';return pinView()}
    if(pv.mode==='confirm'){if(c!==tmp){tmp='';pv.mode='create';return pinView('The two codes didn’t match. Choose your code again.')}
     if(pv.isNew){const err=JP.add(pv.name,pendFk);if(err){view='list';return draw(err)}}JP.setPin(pv.name,c);tmp='';return done(pv.name)}};
@@ -85,7 +90,7 @@ const JP=window.JP={MAX,OWNER,
    say(el.querySelector('.jpManage').textContent);
    el.querySelector('#jpBack').onclick=()=>{view='pin';arm='';pinView()};
    el.querySelector('#jpDoF').onclick=()=>{if(arm!=='f'){arm='f';return forgotView()}arm='';
-    if(owner){JP.resetAll();goHome();return}
+    if(owner){JP.resetAll();try{localStorage.setItem('jojoWipeOnline','1')}catch(e){}goHome();return}
     JP.restart(name,true);pv={name,mode:'create'};view='pin';code='';pinView(`${name}’s game has been reset. Choose a new code.`)}};
   const openPin=(name,mode,isNew)=>{pv={name,mode,isNew};view='pin';code='';tmp='';pinView()};
   const draw=(msg='')=>{if(view==='pin')return pinView(msg);if(view==='forgot')return forgotView();
@@ -110,7 +115,9 @@ const JP=window.JP={MAX,OWNER,
     if(!JP.hasPin(OWNER))return draw('Joseph needs to set up his code first. Joseph, tap your name.');
     openPin(OWNER,'owner',false)};
    const cl=el.querySelector('#jpClose');if(cl)cl.onclick=()=>{document.removeEventListener('keydown',keys);el.remove()};
-   const add=el.querySelector('#jpAdd');if(add){const inp=el.querySelector('#jpName'),sel=el.querySelector('#jpFam');sel.onchange=()=>{const f=FAMILY.find(x=>x.k===sel.value);inp.value=f?f.full:'';inp.classList.toggle('hid',!sel.value);el.querySelector('#jpNL').classList.toggle('hid',!sel.value);if(sel.value==='__other')inp.focus()};const go=()=>{if(!sel.value)return draw('Choose your name from the list first.');const fk=sel.value==='__other'?'':sel.value;const [name,err]=JP.checkName(inp.value);if(err){draw(err);return}pendFk=fk;openPin(name,'create',true)};add.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}};
+   const add=el.querySelector('#jpAdd');if(add){const inp=el.querySelector('#jpName'),sel=el.querySelector('#jpFam');sel.onchange=()=>{const f=FAMILY.find(x=>x.k===sel.value);inp.value=f?f.full:'';inp.classList.toggle('hid',!sel.value);el.querySelector('#jpNL').classList.toggle('hid',!sel.value);if(sel.value==='__other')inp.focus()};const go=()=>{if(!sel.value)return draw('Choose your name from the list first.');const fk=sel.value==='__other'?'':sel.value;const [name,err]=JP.checkName(inp.value);if(err){draw(err);return}pendFk=fk;const N=window.NET;if(N&&N.backend){draw('Checking\u2026');let fin=false;const fall=setTimeout(()=>{if(!fin){fin=true;openPin(name,'create',true)}},3000);
+     N.get('players/'+N.idOf(name)).then(async rec=>{if(fin)return;fin=true;clearTimeout(fall);if(rec&&rec.pin){const save=await N.get('saves/'+N.idOf(name));pv={name,mode:'online',isNew:true,rec,save};view='pin';code='';pinView()}else openPin(name,'create',true)}).catch(()=>{if(!fin){fin=true;openPin(name,'create',true)}})}
+    else openPin(name,'create',true)};add.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}};
   draw()}
 };
 /* guard: nobody gets into a saved game without that player's code (once per visit) */

@@ -126,7 +126,7 @@ function ludoPlay(total){window.scrollTo(0,0);
   if(s.toks.every(r=>r===56)){winner=s;phase='done';who();return finish(s)}
   next((dice===6&&sixes<3)||cap)}
  function botGo(){const s=seats[turn];if(s.bot&&phase==='roll'&&!winner)setTimeout(roll,700)}
- function finish(s){if(!s.bot){REC.ludo[s.name]=(REC.ludo[s.name]||0)+1;saveRec()}if(s.name===ME)coins(10);sfx(500,1000,.4,.12);
+ function finish(s){if(!s.bot){REC.ludo[s.name]=(REC.ludo[s.name]||0)+1;saveRec()}if(s.name===ME){coins(10);window.NET&&NET.score('ludo',1)}sfx(500,1000,.4,.12);
   const line=s.bot?'The computer won. Embarrassing for all of you.':s.name===ME?`${s.name} wins! 10 coins. Try not to gloat. Actually, gloat.`:`${s.name} wins! Everyone else, rematch?`;
   setTimeout(()=>{main.insertAdjacentHTML('beforeend',`<div class="card" id="lres"><h2>🏆 ${esc(s.name)} wins Ludo!</h2><div class="say"><i>💬</i><span>${esc(line)}</span></div><div class="row"><button class="btn lt" id="lh">Game Night</button><button class="btn gr" id="la">Rematch</button></div></div>`);
    $('lh').onclick=()=>{stop();hub()};$('la').onclick=()=>{stop();ludoPlay(total)};$('lres').scrollIntoView({behavior:'smooth'});if(readAll())speak(`${s.name} wins Ludo! ${line}`)},500)}
@@ -191,7 +191,7 @@ function quizPlay(){const P=[...qSel];const pool=QS.filter(q=>qCat==='mix'||q.c=
   main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
   timer=setInterval(()=>{left=20-(Date.now()-t0)/1000;$('tb').style.width=Math.max(0,left/20*100)+'%';if(left<=0)answer(-1)},200)}
  function end(){clearInterval(timer);const ranked=Object.entries(sc).sort((a,b)=>b[1]-a[1]);const top=ranked[0][1];const winners=ranked.filter(r=>r[1]===top).map(r=>r[0]);
-  P.forEach(n=>{const r=REC.quiz[n]||{best:0,played:0};r.played++;r.best=Math.max(r.best,sc[n]);REC.quiz[n]=r});saveRec();if(P.includes(ME)&&sc[ME])coins(sc[ME]);
+  P.forEach(n=>{const r=REC.quiz[n]||{best:0,played:0};r.played++;r.best=Math.max(r.best,sc[n]);REC.quiz[n]=r});saveRec();if(P.includes(ME)&&sc[ME])coins(sc[ME]);if(P.includes(ME)&&window.NET)NET.score('quiz',sc[ME]);
   const line=P.length===1?(right[ME===P[0]?ME:P[0]]>=per*.8?'Okay, genius. Who knew?':right[P[0]]>=per/2?'Respectable. I’ll allow it.':'Maybe stick to the penalties.'):`${winners.join(' and ')} ${winners.length>1?'are':'is'} the quiz champion${winners.length>1?'s':''}. Everyone else: shameful.`;
   window.scrollTo(0,0);main.innerHTML=`<div class="card"><h2>🏆 ${P.length===1?`${esc(P[0])}: ${top} points`:`${esc(winners.join(' & '))} win${winners.length>1?'':'s'}!`}</h2>
    <div class="score">${ranked.map(([n,v],k)=>`<div><span>${['🥇','🥈','🥉'][k]||'·'} ${esc(n)}</span><span>${v} pts · ${right[n]}/${per} right</span></div>`).join('')}</div>
